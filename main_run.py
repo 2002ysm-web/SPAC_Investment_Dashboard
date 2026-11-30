@@ -1378,7 +1378,7 @@ def _is_spac_self_name(candidate: str, spac_name: str = "") -> bool:
 def _clean_extracted_corp_name(raw_cand: str) -> str:
     cand = re.sub(r"\s+", " ", str(raw_cand or "")).strip(" :：|-·•[]")
     cand = re.sub(
-        r"^(?:회사명|법인명|상호|구분|합병상대회사|피합병회사|합병대상회사|대상회사)\s*[:：|]?\s*",
+        r"^(?:회사명|법인명|상호|구분|합병상대회사|피합병회사|합병대상회사|대상회사|합병\s*상대\s*회사)\s*[:：|]?\s*",
         "",
         cand,
     )
@@ -1398,6 +1398,8 @@ def _is_valid_target_corp_name(cand: str, spac_name: str = "") -> bool:
         "합병상대회사",
         "합병대상회사",
         "대상회사",
+        "존속회사",
+        "소멸회사",
         "회사명",
         "법인명",
         "상호",
@@ -1411,13 +1413,20 @@ def _is_valid_target_corp_name(cand: str, spac_name: str = "") -> bool:
         "법인등록번호",
         "사업자등록번호",
         "회사와의관계",
+        "최근사업연도재무내용",
+        "자산총계",
+        "부채총계",
+        "자본총계",
+        "매출액",
+        "당기순이익",
+        "감사의견",
     }
     compact = re.sub(r"\s+", "", cand)
     if not cand or len(compact) < 2 or len(cand) > 50:
         return False
     if compact in invalid_tokens:
         return False
-    if re.fullmatch(r"[0-9\-.,원주%]+", compact):
+    if re.fullmatch(r"[0-9\-.,원주%백만원억]+", compact):
         return False
     if _is_spac_self_name(cand, spac_name):
         return False
@@ -1433,7 +1442,7 @@ def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
 
     # 1순위: '8. 합병상대회사' 섹션
     for m_sec8 in re.finditer(r"8\.\s*합병\s*상대\s*회사", norm):
-        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 3000]
+        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 3500]
         sec8_snip = re.split(r"(?:9\.\s*합병|8-1\.)", sec8_snip, maxsplit=1)[0]
 
         sec8_patterns = (
@@ -1451,12 +1460,12 @@ def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
         for idx, cell in enumerate(cells):
             cell_compact = re.sub(r"\s+", "", cell)
             if cell_compact in {"회사명", "법인명", "상호", "합병상대회사명", "피합병회사명"}:
-                for nxt in cells[idx + 1 : idx + 6]:
+                for nxt in cells[idx + 1 : idx + 8]:
                     if _is_valid_target_corp_name(nxt, spac_name):
                         return nxt
         for cell in cells:
             if _is_valid_target_corp_name(cell, spac_name) and re.search(
-                r"(?:주식회사|\(주\)|㈜|[가-힣]{2,})", cell
+                r"(?:주식회사|\(주\)|㈜|[가-힣A-Za-z]{2,})", cell
             ):
                 return cell
 
@@ -1643,14 +1652,14 @@ def parse_merger_registration_appraisal_rights(text: str) -> dict[str, Any]:
     sec_candidates: list[str] = []
     for base in search_bases:
         for m_sec in re.finditer(r"주식\s*매수\s*청구\s*권에\s*관한\s*사항", base):
-            sec_candidates.append(base[m_sec.start(): m_sec.start() + 30000])
+            sec_candidates.append(base[m_sec.start(): m_sec.start() + 35000])
 
     if not sec_candidates:
         for m_sec_any in re.finditer(r"주식\s*매수\s*청구\s*권에\s*관한\s*사항", norm_text):
-            sec_candidates.append(norm_text[m_sec_any.start(): m_sec_any.start() + 30000])
+            sec_candidates.append(norm_text[m_sec_any.start(): m_sec_any.start() + 35000])
 
     if not sec_candidates:
-        sec_candidates.append(norm_text[:35000])
+        sec_candidates.append(norm_text[:40000])
 
     for sec_text in sec_candidates:
         f_p, s_p = _extract_appraisal_prices_from_section(sec_text)
@@ -1720,7 +1729,7 @@ def _find_target_corp_codes(target_name: str) -> list[str]:
             continue
         if len(target_norm) >= 2 and (target_norm == k_name or target_norm in k_name or k_name in target_norm):
             matched_codes.append(c_code)
-            if len(matched_codes) >= 3:
+            if len(matched_codes) >= 5:
                 break
     return matched_codes
 
@@ -1759,8 +1768,8 @@ def extract_merger_appraisal_info(
         if d.get("rcept_no")
         and any(k in re.sub(r"\s+", "", str(d.get("report_nm") or "")) for k in ("회사합병결정", "합병결정"))
     ]
-    for d_doc in decision_docs[:3]:
-        d_text = fetch_document_text(d_doc["rcept_no"], max_files=80)
+    for d_doc in decision_docs[:4]:
+        d_text = fetch_document_text(d_doc["rcept_no"], max_files=120)
         parsed_dec = parse_merger_decision_details(
             d_text,
             fallback_target=info["merger_target"],
@@ -1809,6 +1818,7 @@ def extract_merger_appraisal_info(
         key=lambda x: (
             1 if (target_norm and target_norm in _normalize_corp_lookup_name(str(x.get("report_nm") or ""))) else 0,
             str(x.get("rcept_dt") or ""),
+            str(x.get("rcept_no") or ""),
         ),
         reverse=True,
     )
@@ -1821,11 +1831,10 @@ def extract_merger_appraisal_info(
             added_rnos.add(rno)
             combined_reg_docs.append(doc)
 
-    for r_doc in combined_reg_docs[:4]:
+    for r_doc in combined_reg_docs[:5]:
         r_text = fetch_document_text(
             r_doc["rcept_no"],
-            max_files=300,
-            keywords=("주식매수청구권", "매수청구권", "합병의 개요", "1차", "2차"),
+            max_files=400,
         )
         if not r_text:
             continue
@@ -1860,7 +1869,7 @@ def extract_merger_appraisal_info(
             )
         ]
         for o_doc in other_merger_docs[:3]:
-            o_text = fetch_document_text(o_doc["rcept_no"], max_files=120)
+            o_text = fetch_document_text(o_doc["rcept_no"], max_files=150)
             if not o_text:
                 continue
             if not info.get("merger_target"):
