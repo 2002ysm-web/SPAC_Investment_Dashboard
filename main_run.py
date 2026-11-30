@@ -787,8 +787,8 @@ def get_recent_dart_disclosures(corp_code: str, days: int = 1460) -> list[dict]:
 def clean_html_text(text: str) -> str:
     if not text:
         return ""
-    clean = re.sub(r"</(?:td|th)\s*>", " | ", text, flags=re.IGNORECASE)
-    clean = re.sub(r"</?(?:tr|p|div|li|br)[^>]*>", " ", clean, flags=re.IGNORECASE)
+    clean = re.sub(r"</(?:td|th|te)\s*>", " | ", text, flags=re.IGNORECASE)
+    clean = re.sub(r"</?(?:tr|p|div|li|br|table|tbody|thead)[^>]*>", " ", clean, flags=re.IGNORECASE)
     clean = re.sub(r"<[^>]+>", " ", clean)
     replacements = {
         "&nbsp;": " ",
@@ -1353,7 +1353,7 @@ def _extract_krw_price_from_snippet(snippet: str) -> int | None:
     if not snippet:
         return None
     for pat in (
-        r"(?:주당\s*)?([1-9][0-9,]{2,6})\s*원",
+        r"(?:주당\s*)?(?:금\s*)?([1-9][0-9,]{2,6})\s*원",
         r"금\s*([1-9][0-9,]{2,6})\s*원",
     ):
         for m in re.finditer(pat, snippet):
@@ -1442,13 +1442,13 @@ def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
 
     # 1순위: '8. 합병상대회사' 섹션
     for m_sec8 in re.finditer(r"8\.\s*합병\s*상대\s*회사", norm):
-        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 3500]
+        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 4000]
         sec8_snip = re.split(r"(?:9\.\s*합병|8-1\.)", sec8_snip, maxsplit=1)[0]
 
         sec8_patterns = (
             r"(?:회사명|법인명|상호|대상회사명?)\s*\|\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|본점|소재지|회사와의|법인등록번호|사업자등록번호|$))",
             r"(?:회사명|법인명|상호|대상회사명?)\s*[:：]\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|본점|소재지|회사와의|$))",
-            r"8\.\s*합병\s*상대\s*회사[^|]{0,25}\s*\|\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|$))",
+            r"8\.\s*합병\s*상대\s*회사[^|]{0,30}\s*\|\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|$))",
         )
         for pat in sec8_patterns:
             for m in re.finditer(pat, sec8_snip):
@@ -1576,7 +1576,7 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
         return first_price, second_price
 
     m_table_dual = re.search(
-        r"1차[^|]{0,35}(?:매수|제시|청구)?[^|]{0,25}\|\s*2차[^|]{0,35}(?:매수|제시|청구)?[^0-9원]{0,180}([1-9][0-9,]{2,6})\s*원\s*\|\s*([1-9][0-9,]{2,6})\s*원",
+        r"1차[^|]{0,45}(?:매수|제시|청구)?[^|]{0,30}\|\s*2차[^|]{0,45}(?:매수|제시|청구)?[^0-9원]{0,200}([1-9][0-9,]{2,6})\s*원\s*\|\s*([1-9][0-9,]{2,6})\s*원",
         sec_text,
     )
     if m_table_dual:
@@ -1590,9 +1590,9 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
     if first_price is None:
         first_patterns = (
             r"1차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|제시가격|매수가격|매수청구가격)?\s*\|\s*(?:주당\s*)?(?:금\s*)?([1-9][0-9,]{2,6})\s*원",
-            r"(?:1차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|제시가격|매수가격|매수청구가격)|협의를\s*위한\s*(?:회사의\s*)?제시\s*가격|협의\s*제시\s*가격|협의\s*매수\s*가격|매수예정가격\s*\(?1차\)?)[^0-9원]{0,160}([1-9][0-9,]{2,6})\s*원",
-            r"1차[^0-9원]{0,90}(?:제시|매수|청구)\s*(?:가|가격)[^0-9원]{0,90}([1-9][0-9,]{2,6})\s*원",
-            r"협의를\s*위한[^0-9원]{0,120}([1-9][0-9,]{2,6})\s*원",
+            r"(?:1차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|제시가격|매수가격|매수청구가격)|협의를\s*위한\s*(?:회사의\s*)?제시\s*가격|협의\s*제시\s*가격|협의\s*매수\s*가격|매수예정가격\s*\(?1차\)?)[^0-9원]{0,180}([1-9][0-9,]{2,6})\s*원",
+            r"1차[^0-9원]{0,100}(?:제시|매수|청구)\s*(?:가|가격)[^0-9원]{0,100}([1-9][0-9,]{2,6})\s*원",
+            r"협의를\s*위한[^0-9원]{0,140}([1-9][0-9,]{2,6})\s*원",
         )
         for pat in first_patterns:
             m_1st = re.search(pat, sec_text)
@@ -1605,10 +1605,10 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
     if second_price is None:
         second_patterns = (
             r"2차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|매수청구가격|제시가격|매수가격)?\s*\|\s*(?:주당\s*)?(?:금\s*)?([1-9][0-9,]{2,6})\s*원",
-            r"(?:2차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|매수청구가격|제시가격|매수가격)|협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,180})([1-9][0-9,]{2,6})\s*원",
-            r"2차[^0-9원]{0,90}(?:매수청구|제시|매수)\s*(?:가|가격)[^0-9원]{0,90}([1-9][0-9,]{2,6})\s*원",
-            r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,200}가격[^0-9원]{0,90}([1-9][0-9,]{2,6})\s*원",
-            r"(?:산정\s*가격|가액\s*산정\s*결과|법원\s*결정\s*전\s*매수가격)[^0-9원]{0,120}([1-9][0-9,]{2,6})\s*원",
+            r"(?:2차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|매수청구가격|제시가격|매수가격)|협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,200})([1-9][0-9,]{2,6})\s*원",
+            r"2차[^0-9원]{0,100}(?:매수청구|제시|매수)\s*(?:가|가격)[^0-9원]{0,100}([1-9][0-9,]{2,6})\s*원",
+            r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,220}가격[^0-9원]{0,100}([1-9][0-9,]{2,6})\s*원",
+            r"(?:산정\s*가격|가액\s*산정\s*결과|법원\s*결정\s*전\s*매수가격)[^0-9원]{0,140}([1-9][0-9,]{2,6})\s*원",
         )
         for pat in second_patterns:
             m_2nd = re.search(pat, sec_text)
@@ -1619,12 +1619,12 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
                     break
 
     if first_price is None:
-        m_f = re.search(r"1차\s*(?:제시|매수|청구)?\s*(?:가|가격).{0,260}", sec_text)
+        m_f = re.search(r"1차\s*(?:제시|매수|청구)?\s*(?:가|가격).{0,280}", sec_text)
         if m_f:
             first_price = _extract_krw_price_from_snippet(m_f.group(0))
 
     if second_price is None:
-        m_s = re.search(r"2차\s*(?:매수청구|제시|매수)?\s*(?:가|가격).{0,260}", sec_text)
+        m_s = re.search(r"2차\s*(?:매수청구|제시|매수)?\s*(?:가|가격).{0,280}", sec_text)
         if m_s:
             second_price = _extract_krw_price_from_snippet(m_s.group(0))
 
@@ -1715,7 +1715,7 @@ def parse_merger_registration_appraisal_rights(text: str) -> dict[str, Any]:
     return result
 
 
-def _find_target_corp_codes(target_name: str) -> list[str]:
+def _find_target_corp_codes(target_name: str, corp_codes: dict[str, str] | None = None) -> list[str]:
     """합병상대회사명으로 DART 고유번호(corp_code) 후보 목록 탐색."""
     target_norm = _normalize_corp_lookup_name(target_name)
     if not target_norm:
@@ -1731,6 +1731,10 @@ def _find_target_corp_codes(target_name: str) -> list[str]:
             matched_codes.append(c_code)
             if len(matched_codes) >= 5:
                 break
+    if corp_codes:
+        for c_code in corp_codes.values():
+            if c_code and c_code not in matched_codes and len(matched_codes) < 5:
+                pass
     return matched_codes
 
 
@@ -1800,7 +1804,7 @@ def extract_merger_appraisal_info(
 
     target_norm = _normalize_corp_lookup_name(info.get("merger_target") or "")
     if info.get("merger_target"):
-        for target_corp_code in _find_target_corp_codes(info["merger_target"]):
+        for target_corp_code in _find_target_corp_codes(info["merger_target"], corp_codes=corp_codes):
             target_disclosures = get_recent_dart_disclosures(target_corp_code, days=1460)
             for td in target_disclosures:
                 rno = str(td.get("rcept_no") or "")
