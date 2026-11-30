@@ -298,15 +298,13 @@
 
             <div id="holdings-content" class="hidden">
                 <div class="space-y-3 mb-6">
-                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
-                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <span class="text-[11px] sm:text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">매수금</span>
-                            <div id="hold-total-buy" class="text-2xl sm:text-4xl font-black text-slate-800 truncate">- 원</div>
-                        </div>
-                        <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
-                            <span class="text-[11px] sm:text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1">평가금액</span>
-                            <div id="hold-total-eval" class="text-2xl sm:text-4xl font-black text-indigo-600 truncate">- 원</div>
-                        </div>
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">매수금</span>
+                        <div id="hold-total-buy" class="text-3xl sm:text-4xl font-black text-slate-800 truncate">- 원</div>
+                    </div>
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider block mb-1">평가금액</span>
+                        <div id="hold-total-eval" class="text-3xl sm:text-4xl font-black text-indigo-600 truncate">- 원</div>
                     </div>
                     <div class="grid grid-cols-2 gap-3 sm:gap-4">
                         <div class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-slate-200">
@@ -407,7 +405,6 @@
                         <select id="hold-filter-status" onchange="renderHoldings()" class="w-full h-[42px] px-3.5 text-sm border border-slate-300 rounded-xl bg-white font-medium text-slate-700">
                             <option value="all" selected>전체</option>
                             <option value="일반">일반</option>
-                            <option value="정지">정지</option>
                             <option value="합병">합병</option>
                         </select>
                     </div>
@@ -427,7 +424,7 @@
                                     <th onclick="sortHoldingData('name')" class="py-4 px-5 font-bold cursor-pointer hover:bg-slate-200 transition-colors">종목명 <span id="hold-sort-icon-name" class="text-slate-400">↕</span></th>
                                     <th onclick="sortHoldingData('buy_amount')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">매수금 <span id="hold-sort-icon-buy_amount" class="text-slate-400">↕</span></th>
                                     <th onclick="sortHoldingData('eval_amount')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">평가금(손익) <span id="hold-sort-icon-eval_amount" class="text-slate-400">↕</span></th>
-                                    <th onclick="sortHoldingData('annualYield')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">수익률(연환산/단순) <span id="hold-sort-icon-annualYield" class="text-slate-400">↕</span></th>
+                                    <th onclick="sortHoldingData('annualYield')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">수익률(연환산) <span id="hold-sort-icon-annualYield" class="text-slate-400">↕</span></th>
                                     <th onclick="sortHoldingData('spacStatus')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors text-center">상태 <span id="hold-sort-icon-spacStatus" class="text-slate-400">↕</span></th>
                                     <th class="py-4 px-4 font-bold text-center">관리</th>
                                 </tr>
@@ -561,7 +558,7 @@
                                     <th onclick="sortPerformanceData('buy_date')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">매수일 <span id="perf-sort-icon-buy_date" class="text-slate-400">↕</span></th>
                                     <th onclick="sortPerformanceData('sell_amount')" class="py-4 px-5 font-bold cursor-pointer hover:bg-slate-200 transition-colors">매도금(손익) <span id="perf-sort-icon-sell_amount" class="text-slate-400">↕</span></th>
                                     <th onclick="sortPerformanceData('sell_date')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">매도일 <span id="perf-sort-icon-sell_date" class="text-slate-400">↕</span></th>
-                                    <th onclick="sortPerformanceData('annualYield')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">수익률(연환산/단순) <span id="perf-sort-icon-annualYield" class="text-slate-400">↕</span></th>
+                                    <th onclick="sortPerformanceData('annualYield')" class="py-4 px-4 font-bold cursor-pointer hover:bg-slate-200 transition-colors">수익률(연환산) <span id="perf-sort-icon-annualYield" class="text-slate-400">↕</span></th>
                                     <th class="py-4 px-4 font-bold text-center">관리</th>
                                 </tr>
                             </thead>
@@ -629,7 +626,7 @@
                         </div>
                         <div>
                             <span class="font-bold text-indigo-700">신탁금 :</span>
-                            <code id="detail-trust-formula-code" class="font-mono text-slate-800">전년도 신탁금 × 예치이율 × (1 − 신탁수수료(0.1%)) × (1 − (소득세 15.4%))</code>
+                            <code id="detail-trust-formula-code" class="font-mono text-slate-800">전년도 신탁금 × 예치이율 × (1 − 신탁수수료(0.1%)) × (1 − 소득세(15.4%))</code>
                         </div>
                     </div>
 
@@ -1724,26 +1721,33 @@
 
         function extractMergerTargetName(text) {
             if (!text) return null;
-            const invalidWords = new Set(['해당사항없음', '미정', '없음', '합병상대회사', '피합병회사', '합병대상회사', '대상회사', '회사명', '법인명', '상호', '구분', '내용', '당사', '본건']);
+            const invalidWords = new Set(['해당사항없음', '미정', '없음', '합병상대회사', '피합병회사', '합병대상회사', '대상회사', '회사명', '법인명', '상호', '구분', '내용', '당사', '본건', '대표이사', '자본금', '주요사업', '본점소재지', '소재지', '법인등록번호', '사업자등록번호', '국적', '해당여부']);
 
-            const methodIdx = text.search(/1\.\s*합병\s*방법/);
-            if (methodIdx >= 0) {
-                const nextSecMatch = text.slice(methodIdx + 5).search(/(?:^|\s)2\.\s*합병/);
-                const methodSlice = nextSecMatch >= 0
-                    ? text.slice(methodIdx, methodIdx + 5 + nextSecMatch)
-                    : text.slice(methodIdx, methodIdx + 1200);
+            const norm = String(text).replace(/\s*\|\s*/g, ' | ').replace(/\s+/g, ' ').trim();
 
-                const methodPatterns = [
-                    /(?:주식회사\s*[가-힣A-Za-z0-9()㈜·&\-_]+|[가-힣A-Za-z0-9()㈜·&\-_]{2,35}(?:주식회사)?)\s*(?:을|를)\s*(?:피합병회사로\s*하는\s*)?흡수합병/,
-                    /흡수합병하는\s*(?:방식|방법)[^가-힣A-Za-z0-9()㈜·&\-_]{0,20}((?:주식회사\s*)?[가-힣A-Za-z0-9()㈜·&\-_]{2,35})/,
-                    /(?:합병\s*(?:상대|대상)\s*회사|피합병회사|합병\s*회사)\s*[:：|]?\s*((?:주식회사\s*)?[가-힣A-Za-z0-9()㈜·&\-_]{2,35})/,
-                    /((?:주식회사\s*)?[가-힣A-Za-z0-9()㈜·&\-_]{2,35})\s*(?:와|과)\s*(?:합병|흡수합병)/
+            const sec8Idx = norm.search(/8\.\s*합병\s*상대\s*회사/);
+            if (sec8Idx >= 0) {
+                const nextSec = norm.slice(sec8Idx + 5).search(/9\.\s*합병/);
+                const sec8Slice = nextSec >= 0 ? norm.slice(sec8Idx, sec8Idx + 5 + nextSec) : norm.slice(sec8Idx, sec8Idx + 2400);
+                const sec8Patterns = [
+                    /(?:회사명|법인명|상호)\s*\|\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|본점|소재지|회사와의|법인등록번호|사업자등록번호|$))/,
+                    /(?:회사명|법인명|상호)\s*[:：]\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|본점|소재지|회사와의|$))/,
+                    /8\.\s*합병\s*상대\s*회사\s*\|\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,45}?)(?=\s*(?:\||대표이사|자본금|주요사업|$))/
                 ];
-
-                for (const re of methodPatterns) {
-                    const m = methodSlice.match(re);
+                for (const re of sec8Patterns) {
+                    const m = sec8Slice.match(re);
                     if (m && m[1]) {
                         const cand = cleanMergerCompanyCandidate(m[1]);
+                        if (cand && cand.length >= 2 && !invalidWords.has(cand.replace(/\s+/g, '')) && !isSpacCompanyName(cand)) {
+                            return cand;
+                        }
+                    }
+                }
+                const hdrIdx = sec8Slice.search(/(?:회사명|법인명|상호)/);
+                if (hdrIdx >= 0) {
+                    const cells = sec8Slice.slice(hdrIdx, hdrIdx + 600).split('|');
+                    for (const cell of cells.slice(1)) {
+                        const cand = cleanMergerCompanyCandidate(cell);
                         if (cand && cand.length >= 2 && !invalidWords.has(cand.replace(/\s+/g, '')) && !isSpacCompanyName(cand)) {
                             return cand;
                         }
@@ -1752,12 +1756,12 @@
             }
 
             const fallbackPatterns = [
-                /합병\s*상대\s*회사(?:명)?\s*(?:회사명|법인명|상호)?\s*[:：|]?\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,40}?)(?:\s*(?:대표이사|자본금|주요사업|회사와의|합병비율|합병목적|주주총회|합병기일|주식매수청구권|반대의사|2\.|3\.|\||$))/,
-                /(?:피합병회사|합병\s*대상\s*회사|대상회사)(?:명)?\s*[:：|]?\s*([가-힣A-Za-z0-9()㈜·&\-_\s]{2,40}?)(?:\s*(?:대표이사|자본금|주요사업|회사와의|합병비율|합병목적|주주총회|합병기일|주식매수청구권|반대의사|\||$))/,
-                /([가-힣A-Za-z0-9()㈜·&\-_]{2,35})\s*(?:을|를)\s*흡수합병/
+                /(?:합병\s*상대\s*회사(?:명)?|피합병\s*회사(?:명)?|합병\s*대상\s*회사(?:명)?|대상\s*회사(?:명)?)\s*(?:\|\s*(?:회사명|법인명|상호)\s*)?[:：|]\s*([가-힣A-Za-z0-9()㈜주식회사·&\-_\s]{2,45}?)(?=\s*(?:\||법인등록번호|사업자등록번호|대표이사|자본금|주요사업|회사와의|합병비율|합병목적|주주총회|합병기일|주식매수청구권|반대의사|$))/,
+                /([가-힣A-Za-z0-9()㈜·&\-_]{2,35})\s*(?:주식회사|\(주\)|㈜)?\s*(?:을|를)\s*(?:피합병회사|합병대상회사|합병상대회사|대상회사)(?:로|으로)\s*하는\s*합병/,
+                /([가-힣A-Za-z0-9()㈜·&\-_]{2,35})\s*(?:주식회사|\(주\)|㈜)?\s*(?:을|를)\s*흡수합병/
             ];
             for (const re of fallbackPatterns) {
-                const m = text.match(re);
+                const m = norm.match(re);
                 if (m && m[1]) {
                     const cand = cleanMergerCompanyCandidate(m[1]);
                     if (cand && cand.length >= 2 && !invalidWords.has(cand.replace(/\s+/g, '')) && !isSpacCompanyName(cand)) {
@@ -2576,7 +2580,7 @@
                     <td class="py-4 px-5 font-bold text-slate-900">${escapeHtml(item.name)}</td>
                     <td class="py-4 px-4 text-slate-700 font-semibold">${item.buy_amount.toLocaleString()}원</td>
                     <td class="py-4 px-4 ${evalColor}">${item.estimatedEval.toLocaleString()}원<br><span class="text-xs font-normal">(${item.evalDiff >= 0 ? '+' : ''}${item.evalDiff.toLocaleString()}원)</span></td>
-                    <td class="py-4 px-4"><div class="${annualColor}">${item.currentAnnual.toFixed(2)}% ${diffBadge}</div><div class="${simpleColor} text-xs mt-0.5">${item.simpleYield.toFixed(2)}%</div></td>
+                    <td class="py-4 px-4"><div class="${annualColor}">${item.currentAnnual.toFixed(2)}% ${diffBadge}</div></td>
                     <td class="py-4 px-4 text-center">${statusCellHtml}</td>
                     <td class="py-4 px-4 text-center space-x-1">
                         <button onclick="openSellModal(${item.origIndex}, ${item.estimatedEval})" class="text-xs bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1.5 rounded-lg transition-colors shadow-xs">매도/청산</button>
@@ -2748,7 +2752,7 @@
                     <td class="py-4 px-4 text-slate-600">${escapeHtml(item.buy_date)}</td>
                     <td class="py-4 px-5 ${pnlColor}">${item.sell_amount.toLocaleString()}원<br><span class="text-xs font-normal">(${item.pnl >= 0 ? '+' : ''}${item.pnl.toLocaleString()}원)</span></td>
                     <td class="py-4 px-4 text-slate-600">${escapeHtml(item.sell_date)}</td>
-                    <td class="py-4 px-4"><div class="${annualColor}">${item.annualYield.toFixed(2)}% ${diffBadge}</div><div class="${simpleColor} text-xs mt-0.5">${item.simpleYield.toFixed(2)}%</div></td>
+                    <td class="py-4 px-4"><div class="${annualColor}">${item.annualYield.toFixed(2)}% ${diffBadge}</div></td>
                     <td class="py-4 px-4 text-center">
                         <button onclick="deletePerformanceItem(${item.origIndex})" class="text-xs bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold px-2.5 py-1.5 rounded-lg transition-colors">삭제</button>
                     </td>
