@@ -278,7 +278,7 @@ def _load_cached_deposit_rates(path: Path) -> tuple[str | None, float | None, di
         sorted_cleaned = dict(sorted(cleaned.items()))
         latest_ym = str(data.get("latest_month") or "").strip()
         if latest_ym not in sorted_cleaned:
-            latest_ym = sorted(sorted_cleaned.keys())[-1]
+            latest_ym = sorted_cleaned.keys()[-1]
         return latest_ym, sorted_cleaned[latest_ym], sorted_cleaned
     except Exception as exc:
         print(f"[WARN] 기존 {path} 금리 캐시 읽기 실패: {exc}")
@@ -1442,7 +1442,7 @@ def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
 
     # 1순위: '8. 합병상대회사' 섹션
     for m_sec8 in re.finditer(r"8\.\s*합병\s*상대\s*회사", norm):
-        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 4000]
+        sec8_snip = norm[m_sec8.start(): m_sec8.start() + 4500]
         sec8_snip = re.split(r"(?:9\.\s*합병|8-1\.)", sec8_snip, maxsplit=1)[0]
 
         sec8_patterns = (
@@ -1731,10 +1731,6 @@ def _find_target_corp_codes(target_name: str, corp_codes: dict[str, str] | None 
             matched_codes.append(c_code)
             if len(matched_codes) >= 5:
                 break
-    if corp_codes:
-        for c_code in corp_codes.values():
-            if c_code and c_code not in matched_codes and len(matched_codes) < 5:
-                pass
     return matched_codes
 
 
