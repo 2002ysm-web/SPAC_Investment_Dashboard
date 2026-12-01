@@ -1288,6 +1288,13 @@ def _extract_single_date(snippet: str) -> str | None:
     clean_snip = re.sub(r"\s*\|\s*", " ", cut)
     clean_snip = re.sub(r"\s+", " ", clean_snip).strip()
 
+    m_after_label = re.search(
+        r"(?:주주총회\s*예정\s*일(?:자)?|임시주주총회\s*예정\s*일(?:자)?|주주총회일(?:자)?)\s*(?:\([^)]*\))?\s*(?:[:：\-]|은|는|일자)?\s*(20[2-9][0-9])\s*[년./-]\s*([01]?[0-9])\s*[월./-]\s*([0-3]?[0-9])\s*일?",
+        clean_snip,
+    )
+    if m_after_label:
+        return _format_ymd(m_after_label.group(1), m_after_label.group(2), m_after_label.group(3))
+
     m_single = re.search(
         r"(20[2-9][0-9])\s*[년./-]\s*([01]?[0-9])\s*[월./-]\s*([0-3]?[0-9])\s*일?",
         clean_snip,
@@ -1549,12 +1556,23 @@ def parse_merger_decision_details(
         if details["general_meeting_date"]:
             break
         for m_gm in re.finditer(
-            r"(?:합병\s*승인\s*)?(?:임시\s*)?주주총회\s*예정\s*일(?:자)?|(?:합병\s*승인\s*)?(?:임시\s*)?주주총회\s*예정일(?:자)?|주주총회일(?:자)?",
+            r"(?:합병\s*승인\s*)?(?:임시\s*)?주주총회\s*예정\s*일(?:자)?|(?:합병\s*승인\s*)?(?:임시\s*)?주주총회\s*예정일(?:자)?",
             search_scope,
         ):
-            after_gm = search_scope[m_gm.start(): m_gm.start() + 300]
-            prefix_label = after_gm[:45]
-            if "행사기간" in prefix_label or "매수청구권" in prefix_label or "기준일" in prefix_label:
+            after_gm = search_scope[m_gm.start(): m_gm.start() + 360]
+            prefix_label = re.sub(r"\s+", "", after_gm[:55])
+            if any(bad in prefix_label for bad in ("행사기간", "매수청구권", "기준일", "반대의사", "합병기일")):
+                continue
+            single_d = _extract_single_date(after_gm)
+            if single_d:
+                details["general_meeting_date"] = single_d
+                break
+        if details["general_meeting_date"]:
+            break
+        for m_gm in re.finditer(r"주주총회일(?:자)?", search_scope):
+            after_gm = search_scope[m_gm.start(): m_gm.start() + 360]
+            prefix_label = re.sub(r"\s+", "", after_gm[:55])
+            if any(bad in prefix_label for bad in ("행사기간", "매수청구권", "기준일", "반대의사", "합병기일")):
                 continue
             single_d = _extract_single_date(after_gm)
             if single_d:
@@ -1581,6 +1599,24 @@ def parse_merger_decision_details(
     return details
 
 
+def _extract_price_near_label(text: str, label_pattern: str, window: int = 260) -> int | None:
+    """라벨 주변에서 원화(원) 금액을 추출하되, 주식수(주)나 비율(%) 오탐을 방지."""
+    if not text:
+        return None
+    for m in re.finditer(label_pattern, text):
+        snip = text[m.start(): m.start() + window]
+        if "1차" in label_pattern:
+            snip = re.split(r"2\s*차", snip, maxsplit=1)[0]
+        for m_p in re.finditer(r"(?:금\s*)?([1-9][0-9,]{2,6})\s*원(?!\s*(?:주|만\s*주|억\s*원))", snip):
+            after_char = snip[m_p.end(): m_p.end() + 4]
+            if re.match(r"^\s*(?:주|만|억|조|%)", after_char):
+                continue
+            val = parse_krw_amount(m_p.group(1))
+            if val is not None and 500 <= val <= 500_000:
+                return val
+    return None
+
+
 def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, int | None]:
     """'제1부 합병의 개요' 중 '주식매수청구권에 관한 사항'에서 1차/2차 매수청구가 추출."""
     first_price: int | None = None
@@ -1590,7 +1626,7 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
 
     # 1) 표에서 1차 / 2차 컬럼 또는 행이 나란히 있는 경우
     m_table_dual = re.search(
-        r"1차[^|]{0,55}(?:매수|제시|청구)?[^|]{0,35}\|\s*2차[^|]{0,55}(?:매수|제시|청구)?[^0-9원]{0,220}([1-9][0-9,]{2,6})\s*원\s*\|\s*([1-9][0-9,]{2,6})\s*원",
+        r"1차[^|]{0,65}(?:매수|제시|청구)?[^|]{0,40}\|\s*2차[^|]{0,65}(?:매수|제시|청구)?[^0-9원]{0,260}([1-9][0-9,]{2,6})\s*원\s*\|\s*([1-9][0-9,]{2,6})\s*원",
         sec_text,
     )
     if m_table_dual:
@@ -1601,74 +1637,46 @@ def _extract_appraisal_prices_from_section(sec_text: str) -> tuple[int | None, i
         if v2 is not None and 500 <= v2 <= 500_000:
             second_price = v2
 
-    # 2) '매수청구가격' / '매수가격' / '지급예정가격' 소제목 블록 내 1차·2차 금액 탐색
-    if first_price is None or second_price is None:
-        for m_sub in re.finditer(
-            r"(?:주식\s*매수\s*청구\s*가격|매수\s*청구\s*가격|매수\s*청구\s*가|매수\s*가격\s*의\s*결정|매수\s*예정\s*가격|매수가격|매수청구가)",
-            sec_text,
-        ):
-            sub_snip = sec_text[m_sub.start(): m_sub.start() + 4500]
-            if first_price is None:
-                m_sub_1 = re.search(
-                    r"(?:1차|협의를\s*위한\s*(?:회사의\s*)?제시\s*가격|협의\s*제시\s*가격|제시\s*가격)[^0-9원]{0,200}([1-9][0-9,]{2,6})\s*원",
-                    sub_snip,
-                )
-                if m_sub_1:
-                    v1 = parse_krw_amount(m_sub_1.group(1))
-                    if v1 is not None and 500 <= v1 <= 500_000:
-                        first_price = v1
-            if second_price is None:
-                m_sub_2 = re.search(
-                    r"(?:2차|협의가\s*성립되지\s*(?:아니할|않는)\s*경우|산정\s*가격|가액\s*산정)[^0-9원]{0,240}([1-9][0-9,]{2,6})\s*원",
-                    sub_snip,
-                )
-                if m_sub_2:
-                    v2 = parse_krw_amount(m_sub_2.group(1))
-                    if v2 is not None and 500 <= v2 <= 500_000:
-                        second_price = v2
-            if first_price is not None and second_price is not None:
-                break
+    # 2) '매수청구가격' / '매수가격' / '지급예정가격' / '주식매수청구권에 관한 사항' 섹션 내 1차·2차 금액 탐색
+    search_scopes: list[str] = []
+    for m_sub in re.finditer(
+        r"(?:주식\s*매수\s*청구\s*가격|매수\s*청구\s*가격|매수\s*청구\s*가|매수\s*가격\s*의\s*결정|매수\s*예정\s*가격|매수가격|매수청구가|주식\s*매수\s*청구\s*권에\s*관한\s*사항)",
+        sec_text,
+    ):
+        search_scopes.append(sec_text[m_sub.start(): m_sub.start() + 6000])
+    if not search_scopes:
+        search_scopes.append(sec_text)
 
-    if first_price is None:
-        first_patterns = (
-            r"1차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|제시가격|매수가격|매수청구가격)?\s*\|\s*(?:주당\s*)?(?:금\s*)?([1-9][0-9,]{2,6})\s*원",
-            r"(?:1차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|제시가격|매수가격|매수청구가격)|협의를\s*위한\s*(?:회사의\s*)?제시\s*가격|협의\s*제시\s*가격|협의\s*매수\s*가격|매수예정가격\s*\(?1차\)?)[^0-9원]{0,200}([1-9][0-9,]{2,6})\s*원",
-            r"1차[^0-9원]{0,120}(?:제시|매수|청구)\s*(?:가|가격)[^0-9원]{0,120}([1-9][0-9,]{2,6})\s*원",
-            r"협의를\s*위한[^0-9원]{0,160}([1-9][0-9,]{2,6})\s*원",
-        )
-        for pat in first_patterns:
-            m_1st = re.search(pat, sec_text)
-            if m_1st:
-                v1 = parse_krw_amount(m_1st.group(1))
-                if v1 is not None and 500 <= v1 <= 500_000:
+    first_label_patterns = (
+        r"1\s*차\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격))",
+        r"협의를\s*위한\s*(?:회사의\s*)?제시\s*(?:가|가격)",
+        r"협의\s*제시\s*(?:가|가격)",
+        r"1\s*차\s*매수",
+        r"1\s*차",
+    )
+    second_label_patterns = (
+        r"2\s*차\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격))",
+        r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우",
+        r"(?:산정\s*가격|가액\s*산정\s*결과|법원\s*결정\s*전\s*매수가격)",
+        r"2\s*차\s*매수",
+        r"2\s*차",
+    )
+
+    for scope in search_scopes:
+        if first_price is None:
+            for f_pat in first_label_patterns:
+                v1 = _extract_price_near_label(scope, f_pat, window=280)
+                if v1 is not None:
                     first_price = v1
                     break
-
-    if second_price is None:
-        second_patterns = (
-            r"2차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|매수청구가격|제시가격|매수가격)?\s*\|\s*(?:주당\s*)?(?:금\s*)?([1-9][0-9,]{2,6})\s*원",
-            r"(?:2차\s*(?:매수\s*청구\s*가|매수청구가|제시\s*가|매수\s*가|매수청구가격|제시가격|매수가격)|협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,220})([1-9][0-9,]{2,6})\s*원",
-            r"2차[^0-9원]{0,120}(?:매수청구|제시|매수)\s*(?:가|가격)[^0-9원]{0,120}([1-9][0-9,]{2,6})\s*원",
-            r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,240}가격[^0-9원]{0,120}([1-9][0-9,]{2,6})\s*원",
-            r"(?:산정\s*가격|가액\s*산정\s*결과|법원\s*결정\s*전\s*매수가격)[^0-9원]{0,160}([1-9][0-9,]{2,6})\s*원",
-        )
-        for pat in second_patterns:
-            m_2nd = re.search(pat, sec_text)
-            if m_2nd:
-                v2 = parse_krw_amount(m_2nd.group(1))
-                if v2 is not None and 500 <= v2 <= 500_000:
+        if second_price is None:
+            for s_pat in second_label_patterns:
+                v2 = _extract_price_near_label(scope, s_pat, window=320)
+                if v2 is not None:
                     second_price = v2
                     break
-
-    if first_price is None:
-        m_f = re.search(r"1차\s*(?:제시|매수|청구)?\s*(?:가|가격).{0,320}", sec_text)
-        if m_f:
-            first_price = _extract_krw_price_from_snippet(m_f.group(0))
-
-    if second_price is None:
-        m_s = re.search(r"2차\s*(?:매수청구|제시|매수)?\s*(?:가|가격).{0,320}", sec_text)
-        if m_s:
-            second_price = _extract_krw_price_from_snippet(m_s.group(0))
+        if first_price is not None and second_price is not None:
+            break
 
     return first_price, second_price
 
@@ -1689,19 +1697,20 @@ def parse_merger_registration_appraisal_rights(text: str) -> dict[str, Any]:
     norm_text = re.sub(r"\s+", " ", norm_text).strip()
 
     part1_matches = list(re.finditer(r"제\s*1\s*부\s*합병의\s*개요", norm_text))
-    search_bases = [norm_text[m.start():] for m in part1_matches] if part1_matches else [norm_text]
+    search_bases: list[str] = []
+    for m_p1 in reversed(part1_matches):
+        search_bases.append(norm_text[m_p1.start():])
+    search_bases.append(norm_text)
 
     sec_candidates: list[str] = []
     for base in search_bases:
         for m_sec in re.finditer(r"주식\s*매수\s*청구\s*권에\s*관한\s*사항", base):
-            sec_candidates.append(base[m_sec.start(): m_sec.start() + 35000])
+            cand_slice = base[m_sec.start(): m_sec.start() + 45000]
+            if cand_slice not in sec_candidates:
+                sec_candidates.append(cand_slice)
 
     if not sec_candidates:
-        for m_sec_any in re.finditer(r"주식\s*매수\s*청구\s*권에\s*관한\s*사항", norm_text):
-            sec_candidates.append(norm_text[m_sec_any.start(): m_sec_any.start() + 35000])
-
-    if not sec_candidates:
-        sec_candidates.append(norm_text[:40000])
+        sec_candidates.append(norm_text[:50000])
 
     for sec_text in sec_candidates:
         f_p, s_p = _extract_appraisal_prices_from_section(sec_text)
@@ -1883,7 +1892,6 @@ def extract_merger_appraisal_info(
 
     target_norm = _normalize_corp_lookup_name(info.get("merger_target") or "")
     if info.get("merger_target"):
-        # 2-a) DART 고유번호(corp_code) 매핑을 통한 합병상대회사 공시 조회
         for target_corp_code in _find_target_corp_codes(info["merger_target"], corp_codes=corp_codes):
             target_disclosures = get_recent_dart_disclosures(target_corp_code, days=1460)
             for td in target_disclosures:
@@ -1894,7 +1902,6 @@ def extract_merger_appraisal_info(
                         seen_target_rnos.add(rno)
                         target_reg_docs.append(td)
 
-        # 2-b) 비상장 합병상대회사 등 corpCode.xml 매핑 누락/동명이인 대비 corp_name 직접 검색 병행
         searched_by_name = _search_dart_disclosures_by_corp_name(info["merger_target"], days=1460)
         for td in searched_by_name:
             rno = str(td.get("rcept_no") or "")
@@ -1912,7 +1919,6 @@ def extract_merger_appraisal_info(
         reverse=True,
     )
 
-    # 합병상대회사의 증권신고서(합병)를 우선 파싱
     added_rnos: set[str] = set()
     for r_doc in target_reg_docs[:5]:
         rno = str(r_doc.get("rcept_no") or "")
@@ -1938,7 +1944,6 @@ def extract_merger_appraisal_info(
         if info["first_offer_price"] is not None and info["second_appraisal_price"] is not None:
             break
 
-    # 합병상대회사 증권신고서(합병)에서 못 찾은 경우 스팩 공시 내 증권신고서(합병) 보조 탐색
     if info["first_offer_price"] is None or info["second_appraisal_price"] is None:
         spac_reg_docs = [
             d for d in sorted_disclosures
