@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 15:34:45 KST",
+  "updated_at": "2026-12-01 16:43:42 KST",
   "count": 64,
   "items": [
     {
@@ -4530,18 +4530,18 @@
       "merger_status": "합병추진",
       "merger_target": "주식회사 럭스코(LUXCo Co., LTD.)",
       "merger_approved_at": "2026-11-06",
-      "first_offer_price": 2160,
+      "first_offer_price": 7696,
       "second_appraisal_price": 2278,
-      "opposing_notice_period": "2026-10-27 ~ 2026-11-10",
-      "general_meeting_date": "2026-11-12",
-      "appraisal_exercise_period": "2026-11-11 ~ 2026-12-01",
+      "opposing_notice_period": "2026-10-28 ~ 2026-11-11",
+      "general_meeting_date": null,
+      "appraisal_exercise_period": "2026-11-12 ~ 2026-12-02",
       "merger_appraisal_info": {
         "merger_target": "주식회사 럭스코(LUXCo Co., LTD.)",
-        "first_offer_price": 2160,
+        "first_offer_price": 7696,
         "second_appraisal_price": 2278,
-        "opposing_notice_period": "2026-10-27 ~ 2026-11-10",
-        "general_meeting_date": "2026-11-12",
-        "appraisal_exercise_period": "2026-11-11 ~ 2026-12-01"
+        "opposing_notice_period": "2026-10-28 ~ 2026-11-11",
+        "general_meeting_date": null,
+        "appraisal_exercise_period": "2026-11-12 ~ 2026-12-02"
       },
       "has_liquidation_notice": false,
       "risk_disclosures": [],
@@ -4682,16 +4682,16 @@
       "merger_approved_at": "2026-10-22",
       "first_offer_price": 4336,
       "second_appraisal_price": 2046,
-      "opposing_notice_period": "2026-10-23 ~ 2026-11-06",
+      "opposing_notice_period": "2026-10-27 ~ 2026-11-10",
       "general_meeting_date": "2026-11-17",
-      "appraisal_exercise_period": "2026-11-09 ~ 2026-11-30",
+      "appraisal_exercise_period": "2026-11-11 ~ 2026-12-01",
       "merger_appraisal_info": {
         "merger_target": "주식회사 셀트릭스",
         "first_offer_price": 4336,
         "second_appraisal_price": 2046,
-        "opposing_notice_period": "2026-10-23 ~ 2026-11-06",
+        "opposing_notice_period": "2026-10-27 ~ 2026-11-10",
         "general_meeting_date": "2026-11-17",
-        "appraisal_exercise_period": "2026-11-09 ~ 2026-11-30"
+        "appraisal_exercise_period": "2026-11-11 ~ 2026-12-01"
       },
       "has_liquidation_notice": false,
       "risk_disclosures": [],
