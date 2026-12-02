@@ -1297,7 +1297,7 @@ def _extract_single_date(snippet: str, min_valid_date: str | None = None) -> str
     clean_snip = re.sub(r"\s*\|\s*", " | ", limited_snip)
     clean_snip = re.sub(r"\s+", " ", clean_snip).strip()
 
-    m_after = re.search(r"(?:정정\s*후|변경\s*후)([^|]{0,140})", clean_snip)
+    m_after = re.search(r"(?:정정\s*후|변경\s*후)([^|]{0,160})", clean_snip)
     target_text = m_after.group(1) if m_after else clean_snip.replace(" | ", " ")
 
     all_dates: list[str] = []
@@ -1328,8 +1328,6 @@ def _extract_single_date(snippet: str, min_valid_date: str | None = None) -> str
 
     recent_dates = [d for d in all_dates if int(d[:4]) >= 2025]
     if recent_dates:
-        if re.search(r"(?:정정\s*후|변경\s*후)", clean_snip):
-            return recent_dates[-1]
         return recent_dates[-1]
 
     if re.search(r"(?:정정\s*후|변경\s*후)", clean_snip):
@@ -1655,8 +1653,8 @@ def parse_merger_decision_details(
 
 
 def _is_valid_spac_appraisal_price(val: int | None) -> bool:
-    """스팩(액면가/공모가 2,000원대) 주식매수청구 예정가격 유효 범위(1,000원 ~ 5,000원) 검증."""
-    return val is not None and 1000 <= val <= 5000
+    """스팩(액면가/공모가 2,000원대) 주식매수청구 예정가격 유효 범위(1,500원 ~ 3,500원) 검증."""
+    return val is not None and 1500 <= val <= 3500
 
 
 def _extract_spac_specific_appraisal_prices(
