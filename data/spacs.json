@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 17:01:17 KST",
+  "updated_at": "2026-12-02 17:41:57 KST",
   "count": 64,
   "items": [
     {
@@ -49,14 +49,14 @@
       "second_appraisal_price": null,
       "opposing_notice_period": "2027-01-13 ~ 2027-01-27",
       "general_meeting_date": "2024-08-01",
-      "appraisal_exercise_period": "2027-01-28 ~ 2027-02-17",
+      "appraisal_exercise_period": "2024-08-01 ~ 2027-02-17",
       "merger_appraisal_info": {
         "merger_target": "주식회사 큐로드",
         "first_offer_price": null,
         "second_appraisal_price": null,
         "opposing_notice_period": "2027-01-13 ~ 2027-01-27",
         "general_meeting_date": "2024-08-01",
-        "appraisal_exercise_period": "2027-01-28 ~ 2027-02-17"
+        "appraisal_exercise_period": "2024-08-01 ~ 2027-02-17"
       },
       "has_liquidation_notice": false,
       "risk_disclosures": [],
