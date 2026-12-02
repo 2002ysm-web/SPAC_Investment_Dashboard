@@ -1394,6 +1394,29 @@ def _extract_date_range_str(snippet: str) -> str | None:
     return _extract_start_end_or_range(snippet)
 
 
+def _apply_general_meeting_date_to_exercise_period(
+    general_meeting_date: str | None,
+    exercise_period: str | None,
+) -> str | None:
+    """주주총회예정일을 주식매수청구권 행사 시작일로 반영."""
+    gm_dt = parse_date_yyyymmdd(general_meeting_date)
+    gm_ymd = gm_dt.strftime("%Y-%m-%d") if gm_dt else None
+    if not gm_ymd:
+        return exercise_period
+
+    if not exercise_period:
+        return gm_ymd
+
+    raw_ex = str(exercise_period).strip()
+    parts = re.split(r"\s*(?:~|～|∼|–|—)\s*", raw_ex, maxsplit=1)
+    if len(parts) == 2:
+        end_dt = parse_date_yyyymmdd(parts[1])
+        if end_dt:
+            end_ymd = end_dt.strftime("%Y-%m-%d")
+            return f"{gm_ymd} ~ {end_ymd}" if end_ymd >= gm_ymd else gm_ymd
+    return gm_ymd
+
+
 def _extract_krw_price_from_snippet(snippet: str) -> int | None:
     if not snippet:
         return None
@@ -1652,6 +1675,10 @@ def parse_merger_decision_details(
                     details["appraisal_exercise_period"] = dr
                     break
 
+    details["appraisal_exercise_period"] = _apply_general_meeting_date_to_exercise_period(
+        details.get("general_meeting_date"),
+        details.get("appraisal_exercise_period"),
+    )
     return details
 
 
@@ -1664,17 +1691,57 @@ def _extract_price_from_clause(clause: str) -> int | None:
     """문장/셀 조각에서 스팩 주식매수 예정가격(원 단위) 추출."""
     if not clause:
         return None
+    # 날짜/기준일/기간과 붙은 숫자 오탐 방지용 정제
+    sanitized = re.sub(
+        r"20[2-9][0-9]\s*(?:년|[./-])\s*[01]?[0-9]\s*(?:월|[./-])\s*[0-3]?[0-9]\s*일?",
+        " ",
+        clause,
+    )
     for pat in (
-        r"(?:제시\s*(?:가|가격)|매수\s*예정\s*가격|예정\s*가격|매수\s*청구\s*가격|매수청구가|산정\s*가격|가액)[^0-9원]{0,35}(?:금\s*)?([1-9][0-9,]{2,4})\s*원?(?!\s*(?:주|만|억|조|%))",
+        r"(?:1\s*차\s*)?(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*예정\s*가격|예정\s*가격|산정\s*가격|매수\s*가격|가액)[^0-9원]{0,45}(?:금\s*)?([1-9][0-9,]{2,4})\s*원?(?!\s*(?:주|만|억|조|%))",
         r"(?:금\s*)?([1-9][0-9,]{2,4})\s*원(?!\s*(?:주|만|억|조|%))",
     ):
-        for m in re.finditer(pat, clause):
-            after_c = clause[m.end(): m.end() + 4]
-            if re.match(r"^\s*(?:주|만|억|조|%)", after_c):
+        for m in re.finditer(pat, sanitized):
+            after_c = sanitized[m.end(): m.end() + 5]
+            if re.match(r"^\s*(?:주|만|억|조|%|일|월|년)", after_c):
                 continue
             val = parse_krw_amount(m.group(1))
             if _is_valid_spac_appraisal_price(val):
                 return val
+    return None
+
+
+def _extract_first_appraisal_price_from_block(block: str) -> int | None:
+    """블록/문맥에서 스팩 주식매수청구 1차 가격 전용 추출."""
+    if not block:
+        return None
+
+    first_patterns = (
+        r"(?:제\s*1\s*차|1\s*차)\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격|산정\s*가격)?",
+        r"협의\s*매수\s*(?:가|가격)|협의를\s*위한[^0-9원]{0,25}(?:제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격)?",
+        r"제시\s*(?:가|가격)\s*[:：|]?\s*(?:금\s*)?[1-9][0-9,]{2,4}\s*원",
+    )
+    for pat in first_patterns:
+        for m1 in re.finditer(pat, block):
+            tail = block[m1.start(): m1.start() + 450]
+            # 2차 구간이나 협의 불성립(2차 산정) 구간 이전까지만 1차 문맥으로 취급
+            s1 = re.split(
+                r"(?:제\s*2\s*차|2\s*차\s*(?:매수|제시|예정|산정|가격)|협의가\s*성립되지\s*(?:아니할|않는)|매수청구가격\s*조정)",
+                tail,
+                maxsplit=1,
+            )[0]
+            v1 = _extract_price_from_clause(s1)
+            if v1 is not None:
+                return v1
+
+    # '1차' 표기가 명시된 행/절에서 금액 직접 탐색
+    m_row1 = re.search(r"(?:제\s*1\s*차|1\s*차)(.{0,260})", block)
+    if m_row1:
+        s1_row = re.split(r"(?:제\s*2\s*차|2\s*차)", m_row1.group(1), maxsplit=1)[0]
+        v1_row = _extract_price_from_clause(s1_row)
+        if v1_row is not None:
+            return v1_row
+
     return None
 
 
@@ -1709,7 +1776,7 @@ def _extract_spac_specific_appraisal_prices(
             lbl = m_exact.group(0)
             if spac_base not in _normalize_corp_lookup_name(lbl):
                 continue
-            snip = sec_text[m_exact.start(): m_exact.start() + 3500]
+            snip = sec_text[m_exact.start(): m_exact.start() + 4500]
             snip = re.split(
                 r"(?:피합병법인|소멸법인|합병상대회사|합병대상회사|대상회사)",
                 snip,
@@ -1725,7 +1792,7 @@ def _extract_spac_specific_appraisal_prices(
         if spac_base and ("기업인수목적" in matched_entity or "스팩" in matched_entity):
             if spac_base not in _normalize_corp_lookup_name(matched_entity):
                 continue
-        snip = sec_text[m_spac.start(): m_spac.start() + 3500]
+        snip = sec_text[m_spac.start(): m_spac.start() + 4500]
         snip = re.split(
             r"(?:피합병법인|소멸법인|합병상대회사|합병대상회사|대상회사)",
             snip,
@@ -1739,7 +1806,7 @@ def _extract_spac_specific_appraisal_prices(
         r"(?:주식\s*매수\s*예정\s*가격|매수\s*예정\s*가격|주식\s*매수\s*청구\s*가격|매수\s*청구\s*가격|매수\s*가격\s*의\s*결정|주식\s*매수\s*청구\s*권에\s*관한\s*사항)",
         sec_text,
     ):
-        sub_s = sec_text[m_sub.start(): m_sub.start() + 12000]
+        sub_s = sec_text[m_sub.start(): m_sub.start() + 14000]
         if sub_s not in price_scopes:
             price_scopes.append(sub_s)
     if sec_text not in price_scopes:
@@ -1752,7 +1819,7 @@ def _extract_spac_specific_appraisal_prices(
             sc,
         ):
             if _is_spac_row_or_block(m_sp.group(0)):
-                sub_sp = sc[m_sp.start(): m_sp.start() + 3000]
+                sub_sp = sc[m_sp.start(): m_sp.start() + 4000]
                 sub_sp = re.split(
                     r"(?:피합병법인|소멸법인|합병상대회사|합병대상회사|대상회사)",
                     sub_sp,
@@ -1764,33 +1831,25 @@ def _extract_spac_specific_appraisal_prices(
             search_pool.append(sc)
 
     for sl in search_pool:
-        for f_pat in (
-            r"1\s*차[^0-9원]{0,45}?(?:협의를\s*위한[^0-9원]{0,25})?(?:제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격)?[^0-9원]{0,25}",
-            r"협의를\s*위한\s*(?:회사의\s*)?제시\s*(?:가|가격)[^0-9원]{0,30}",
-            r"1\s*차\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격)",
-        ):
-            for m1 in re.finditer(f_pat, sl):
-                s1 = re.split(r"2\s*차|협의가\s*성립되지", sl[m1.start(): m1.start() + 320], maxsplit=1)[0]
-                v1 = _extract_price_from_clause(s1)
-                if v1 is not None:
-                    first_price = v1
-                    break
-            if first_price is not None:
-                break
+        if first_price is None:
+            v1 = _extract_first_appraisal_price_from_block(sl)
+            if v1 is not None:
+                first_price = v1
 
-        for s_pat in (
-            r"2\s*차[^0-9원]{0,45}?(?:협의가\s*성립되지[^0-9원]{0,30})?(?:산정\s*가격|매수\s*(?:가|가격)|예정\s*가격)?[^0-9원]{0,25}",
-            r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,40}",
-            r"2\s*차\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격)",
-        ):
-            for m2 in re.finditer(s_pat, sl):
-                s2 = sl[m2.start(): m2.start() + 360]
-                v2 = _extract_price_from_clause(s2)
-                if v2 is not None:
-                    second_price = v2
+        if second_price is None:
+            for s_pat in (
+                r"2\s*차[^0-9원]{0,45}?(?:협의가\s*성립되지[^0-9원]{0,30})?(?:산정\s*가격|매수\s*(?:가|가격)|예정\s*가격)?[^0-9원]{0,25}",
+                r"협의가\s*성립되지\s*(?:아니할|않는)\s*경우[^0-9원]{0,40}",
+                r"2\s*차\s*(?:매수\s*청구\s*(?:가|가격)|매수청구(?:가|가격)|제시\s*(?:가|가격)|매수\s*(?:가|가격)|예정\s*가격)",
+            ):
+                for m2 in re.finditer(s_pat, sl):
+                    s2 = sl[m2.start(): m2.start() + 360]
+                    v2 = _extract_price_from_clause(s2)
+                    if v2 is not None:
+                        second_price = v2
+                        break
+                if second_price is not None:
                     break
-            if second_price is not None:
-                break
 
         if first_price is None and second_price is None:
             for m_est in re.finditer(
@@ -1804,12 +1863,15 @@ def _extract_spac_specific_appraisal_prices(
                     second_price = v_est
                     break
 
-        if first_price is not None or second_price is not None:
-            if first_price is not None and second_price is None:
-                second_price = first_price
-            elif second_price is not None and first_price is None:
-                first_price = second_price
+        if first_price is not None and second_price is not None:
             return first_price, second_price
+
+    if first_price is not None or second_price is not None:
+        if first_price is not None and second_price is None:
+            second_price = first_price
+        elif second_price is not None and first_price is None:
+            first_price = second_price
+        return first_price, second_price
 
     return None, None
 
@@ -1901,6 +1963,10 @@ def parse_merger_registration_appraisal_rights(
         if result["first_offer_price"] is not None and result["second_appraisal_price"] is not None:
             break
 
+    result["appraisal_exercise_period"] = _apply_general_meeting_date_to_exercise_period(
+        result.get("general_meeting_date"),
+        result.get("appraisal_exercise_period"),
+    )
     return result
 
 
@@ -2201,6 +2267,11 @@ def extract_merger_appraisal_info(
         info["first_offer_price"] = None
     if not _is_valid_spac_appraisal_price(info["second_appraisal_price"]):
         info["second_appraisal_price"] = None
+
+    info["appraisal_exercise_period"] = _apply_general_meeting_date_to_exercise_period(
+        info.get("general_meeting_date"),
+        info.get("appraisal_exercise_period"),
+    )
 
     return info
 
