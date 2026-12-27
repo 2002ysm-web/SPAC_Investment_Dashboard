@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27 18:39:06 KST",
-  "count": 58,
+  "updated_at": "2026-12-27 19:31:07 KST",
+  "count": 67,
   "items": [
     {
       "code": "482520",
@@ -150,7 +150,9 @@
         "listed_shares": 6100000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "489210",
@@ -300,7 +302,9 @@
         "listed_shares": 5180000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0041B0",
@@ -450,7 +454,9 @@
         "listed_shares": 5040000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0098T0",
@@ -600,7 +606,9 @@
         "listed_shares": 5400000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0132G0",
@@ -750,7 +758,9 @@
         "listed_shares": 5970000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "482690",
@@ -900,7 +910,9 @@
         "listed_shares": 5615000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0134X0",
@@ -1045,7 +1057,166 @@
         "listed_shares": 6740000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "477760",
+      "corp_code": "01814589",
+      "name": "DB금융스팩12호",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2087,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 5000000,
+      "ipo_amount": 10000000000,
+      "deposit_ratio": null,
+      "deposit_principal": null,
+      "krx_listed_shares": 5840000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.45,
+      "year2_deposit_rate": 2.49,
+      "year3_deposit_rate": 2.47,
+      "yearly_deposit_rates": [
+        3.45,
+        2.49,
+        2.47
+      ],
+      "liquidation_price": 2123.69,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-18",
+      "delisting_date": "2027-06-18",
+      "maturity_date": "2027-06-18",
+      "remaining_days": 173,
+      "yield_isa": 3.16,
+      "yield_general": 2.67,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2104.15,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261224] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20261224] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20261215] 주주명부폐쇄기간또는기준일설정 / [20261203] 기타시장안내(관리종목지정우려종목) / [20261113] 분기보고서 (2026.09) / [20261022] 주식등의대량보유상황보고서(약식) / [20260811] 반기보고서 (2026.06) / [20260708] 주식등의대량보유상황보고서(약식)",
+      "recent_disclosures": [
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20261224",
+          "rcept_no": "20261224900076"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20261224",
+          "rcept_no": "20261224900054"
+        },
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20261215",
+          "rcept_no": "20261215900733"
+        },
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261203",
+          "rcept_no": "20261203900665"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113000032"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261022",
+          "rcept_no": "20261022000378"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260811",
+          "rcept_no": "20260811000570"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260708",
+          "rcept_no": "20260708000110"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260615",
+          "rcept_no": "20260615900762"
+        },
+        {
+          "report_nm": "주권매매거래정지해제              (합병결정 철회)",
+          "rcept_dt": "20260526",
+          "rcept_no": "20260526900733"
+        },
+        {
+          "report_nm": "기업인수목적회사관련합병취소ㆍ부인사실발생              ",
+          "rcept_dt": "20260526",
+          "rcept_no": "20260526900703"
+        },
+        {
+          "report_nm": "[기재정정]주요사항보고서(회사합병결정)",
+          "rcept_dt": "20260526",
+          "rcept_no": "20260526000375"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260515",
+          "rcept_no": "20260515000187"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260326",
+          "rcept_no": "20260326901320"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260318",
+          "rcept_no": "20260318000567"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2085,
+        "high_price": 2087,
+        "low_price": 2080,
+        "prev_diff": 2,
+        "chg_rate": 0.1,
+        "volume": 13903,
+        "trading_value": 28987853,
+        "market_cap": 12188080000,
+        "listed_shares": 5840000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
     },
     {
       "code": "489730",
@@ -1195,7 +1366,9 @@
         "listed_shares": 6332000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0004Y0",
@@ -1345,7 +1518,9 @@
         "listed_shares": 5315000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0088D0",
@@ -1495,7 +1670,9 @@
         "listed_shares": 5795000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0165X0",
@@ -1645,7 +1822,9 @@
         "listed_shares": 7240000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0097F0",
@@ -1795,7 +1974,9 @@
         "listed_shares": 6500000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0099W0",
@@ -1945,7 +2126,483 @@
         "listed_shares": 7000000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "477380",
+      "corp_code": "01814233",
+      "name": "미래에셋비전스팩4호",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2085,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 6650000,
+      "ipo_amount": 13300000000,
+      "deposit_ratio": 100.0,
+      "deposit_principal": 13300000000,
+      "krx_listed_shares": 8100000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.32,
+      "year2_deposit_rate": 2.4,
+      "year3_deposit_rate": 2.55,
+      "yearly_deposit_rates": [
+        3.32,
+        2.4,
+        2.55
+      ],
+      "liquidation_price": 2120.55,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-05-29",
+      "delisting_date": "2027-05-29",
+      "maturity_date": "2027-05-29",
+      "remaining_days": 153,
+      "yield_isa": 3.4,
+      "yield_general": 2.88,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2103.71,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타경영사항(자율공시)              (청산 관련 주요사항 안내)",
+        "주권매매거래정지              (상장폐지 사유발생)",
+        "기타시장안내              (주권 상장폐지 우려 예고)",
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261224] 기타경영사항(자율공시)              (청산 관련 주요사항 안내) / [20261222] 주권매매거래정지              (상장폐지 사유발생) / [20261215] 기타시장안내              (주권 상장폐지 우려 예고) / [20261116] 분기보고서 (2026.09) / [20261113] 기타시장안내(관리종목지정우려종목) / [20260814] 반기보고서 (2026.06) / [20260709] 주식등의대량보유상황보고서(약식) / [20260619] 주식등의대량보유상황보고서(약식)",
+      "recent_disclosures": [
+        {
+          "report_nm": "기타경영사항(자율공시)              (청산 관련 주요사항 안내)",
+          "rcept_dt": "20261224",
+          "rcept_no": "20261224900927"
+        },
+        {
+          "report_nm": "주권매매거래정지              (상장폐지 사유발생)",
+          "rcept_dt": "20261222",
+          "rcept_no": "20261222900979"
+        },
+        {
+          "report_nm": "기타시장안내              (주권 상장폐지 우려 예고)",
+          "rcept_dt": "20261215",
+          "rcept_no": "20261215901315"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261116",
+          "rcept_no": "20261116001083"
+        },
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113901916"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260814",
+          "rcept_no": "20260814001787"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260709",
+          "rcept_no": "20260709000537"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260619",
+          "rcept_no": "20260619000481"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260526",
+          "rcept_no": "20260526900406"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260513",
+          "rcept_no": "20260513000224"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260317",
+          "rcept_no": "20260317900569"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260306",
+          "rcept_no": "20260306000789"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260306",
+          "rcept_no": "20260306900937"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260220",
+          "rcept_no": "20260220000598"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260220",
+          "rcept_no": "20260220000593"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2090,
+        "high_price": 2090,
+        "low_price": 2080,
+        "prev_diff": -5,
+        "chg_rate": -0.24,
+        "volume": 170981,
+        "trading_value": 355904865,
+        "market_cap": 16888500000,
+        "listed_shares": 8100000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타경영사항(자율공시)              (청산 관련 주요사항 안내)"
+      ]
+    },
+    {
+      "code": "477470",
+      "corp_code": "01817249",
+      "name": "미래에셋비전스팩5호",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2080,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 4750000,
+      "ipo_amount": 9500000000,
+      "deposit_ratio": 100.0,
+      "deposit_principal": 9500000000,
+      "krx_listed_shares": 5480000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.32,
+      "year2_deposit_rate": 2.4,
+      "year3_deposit_rate": 2.55,
+      "yearly_deposit_rates": [
+        3.32,
+        2.4,
+        2.55
+      ],
+      "liquidation_price": 2120.55,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-19",
+      "delisting_date": "2027-06-19",
+      "maturity_date": "2027-06-19",
+      "remaining_days": 174,
+      "yield_isa": 3.49,
+      "yield_general": 2.95,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2101.39,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261204] 기타시장안내(관리종목지정우려종목) / [20261112] 분기보고서 (2026.09) / [20260812] 반기보고서 (2026.06) / [20260707] 주식등의대량보유상황보고서(약식) / [20260616] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20260513] 분기보고서 (2026.03) / [20260508] 주식등의대량보유상황보고서(약식) / [20260320] 정기주주총회결과",
+      "recent_disclosures": [
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261204",
+          "rcept_no": "20261204900724"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261112",
+          "rcept_no": "20261112000557"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260812",
+          "rcept_no": "20260812000463"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260707",
+          "rcept_no": "20260707000427"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260616",
+          "rcept_no": "20260616900397"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260513",
+          "rcept_no": "20260513000291"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260508",
+          "rcept_no": "20260508000355"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260320",
+          "rcept_no": "20260320900496"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260316",
+          "rcept_no": "20260316000061"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260309",
+          "rcept_no": "20260309901285"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260226",
+          "rcept_no": "20260226004587"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260226",
+          "rcept_no": "20260226004475"
+        },
+        {
+          "report_nm": "주주총회소집결의              ",
+          "rcept_dt": "20260210",
+          "rcept_no": "20260210900359"
+        },
+        {
+          "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동              ",
+          "rcept_dt": "20260203",
+          "rcept_no": "20260203900260"
+        },
+        {
+          "report_nm": "분기보고서 (2025.09)",
+          "rcept_dt": "20251114",
+          "rcept_no": "20251114001442"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2085,
+        "high_price": 2085,
+        "low_price": 2080,
+        "prev_diff": -5,
+        "chg_rate": -0.24,
+        "volume": 17,
+        "trading_value": 35385,
+        "market_cap": 11398400000,
+        "listed_shares": 5480000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
+    },
+    {
+      "code": "478440",
+      "corp_code": "01819867",
+      "name": "미래에셋비전스팩6호",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2070,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 6450000,
+      "ipo_amount": 12900000000,
+      "deposit_ratio": 100.0,
+      "deposit_principal": 12900000000,
+      "krx_listed_shares": 6930000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.32,
+      "year2_deposit_rate": 2.4,
+      "year3_deposit_rate": 2.55,
+      "yearly_deposit_rates": [
+        3.32,
+        2.4,
+        2.55
+      ],
+      "liquidation_price": 2120.55,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-24",
+      "delisting_date": "2027-06-24",
+      "maturity_date": "2027-06-24",
+      "remaining_days": 179,
+      "yield_isa": 4.26,
+      "yield_general": 3.61,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2100.84,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261210] 기타시장안내(관리종목지정우려종목) / [20261113] 분기보고서 (2026.09) / [20260814] 반기보고서 (2026.06) / [20260622] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20260514] 분기보고서 (2026.03) / [20260320] 독립이사의선임ㆍ해임또는중도퇴임에관한신고 / [20260320] 기업인수목적회사의임원사임 / [20260320] 정기주주총회결과",
+      "recent_disclosures": [
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261210",
+          "rcept_no": "20261210900851"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113000267"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260814",
+          "rcept_no": "20260814001117"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260622",
+          "rcept_no": "20260622900351"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260514",
+          "rcept_no": "20260514001211"
+        },
+        {
+          "report_nm": "독립이사의선임ㆍ해임또는중도퇴임에관한신고",
+          "rcept_dt": "20260320",
+          "rcept_no": "20260320001040"
+        },
+        {
+          "report_nm": "기업인수목적회사의임원사임              ",
+          "rcept_dt": "20260320",
+          "rcept_no": "20260320901198"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260320",
+          "rcept_no": "20260320900978"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260312",
+          "rcept_no": "20260312900712"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260312",
+          "rcept_no": "20260312000319"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260305",
+          "rcept_no": "20260305000646"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260305",
+          "rcept_no": "20260305000620"
+        },
+        {
+          "report_nm": "기업인수목적회사의임원선임결정              ",
+          "rcept_dt": "20260211",
+          "rcept_no": "20260211900637"
+        },
+        {
+          "report_nm": "주주총회소집결의              ",
+          "rcept_dt": "20260211",
+          "rcept_no": "20260211900595"
+        },
+        {
+          "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동              ",
+          "rcept_dt": "20260115",
+          "rcept_no": "20260115900292"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2070,
+        "high_price": 2080,
+        "low_price": 2070,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 76609,
+        "trading_value": 158953044,
+        "market_cap": 14345100000,
+        "listed_shares": 6930000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
     },
     {
       "code": "482680",
@@ -2095,7 +2752,9 @@
         "listed_shares": 8215000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0093G0",
@@ -2245,7 +2904,9 @@
         "listed_shares": 6400000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0096D0",
@@ -2395,7 +3056,9 @@
         "listed_shares": 5500000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0068Y0",
@@ -2545,7 +3208,9 @@
         "listed_shares": 4310000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0044K0",
@@ -2695,7 +3360,9 @@
         "listed_shares": 7520000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0071M0",
@@ -2845,7 +3512,9 @@
         "listed_shares": 5760000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0096B0",
@@ -2995,7 +3664,9 @@
         "listed_shares": 6580000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0115H0",
@@ -3145,7 +3816,9 @@
         "listed_shares": 7350000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0091W0",
@@ -3295,7 +3968,9 @@
         "listed_shares": 6068000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0231Y0",
@@ -3415,7 +4090,9 @@
         "listed_shares": 6355000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "487360",
@@ -3565,7 +4242,9 @@
         "listed_shares": 5640000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "487830",
@@ -3715,7 +4394,9 @@
         "listed_shares": 4350000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "496070",
@@ -3865,7 +4546,9 @@
         "listed_shares": 5620000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0130D0",
@@ -4015,7 +4698,9 @@
         "listed_shares": 5340000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0129K0",
@@ -4165,7 +4850,9 @@
         "listed_shares": 5620000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "469480",
@@ -4315,7 +5002,9 @@
         "listed_shares": 4230000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0099X0",
@@ -4465,7 +5154,9 @@
         "listed_shares": 5980000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0222E0",
@@ -4615,7 +5306,9 @@
         "listed_shares": 5240000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "473950",
@@ -4765,7 +5458,9 @@
         "listed_shares": 4420000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0205H0",
@@ -4895,7 +5590,166 @@
         "listed_shares": 6670000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "477340",
+      "corp_code": "01813377",
+      "name": "에이치엠씨제7호스팩",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2085,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 7000000,
+      "ipo_amount": 14000000000,
+      "deposit_ratio": 100.0,
+      "deposit_principal": 14000000000,
+      "krx_listed_shares": 7510000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.45,
+      "year2_deposit_rate": 2.47,
+      "year3_deposit_rate": 3.15,
+      "yearly_deposit_rates": [
+        3.45,
+        2.47,
+        3.15
+      ],
+      "liquidation_price": 2129.39,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-24",
+      "delisting_date": "2027-06-24",
+      "maturity_date": "2027-06-24",
+      "remaining_days": 179,
+      "yield_isa": 3.72,
+      "yield_general": 3.15,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2108.24,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261210] 주주명부폐쇄기간또는기준일설정 / [20261204] 기타시장안내(관리종목지정우려종목) / [20261117] [기재정정]분기보고서 (2026.09) / [20261113] 분기보고서 (2026.09) / [20260812] 반기보고서 (2026.06) / [20260706] 주식등의대량보유상황보고서(약식) / [20260618] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20260515] 분기보고서 (2026.03)",
+      "recent_disclosures": [
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20261210",
+          "rcept_no": "20261210900179"
+        },
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261204",
+          "rcept_no": "20261204900828"
+        },
+        {
+          "report_nm": "[기재정정]분기보고서 (2026.09)",
+          "rcept_dt": "20261117",
+          "rcept_no": "20261117000141"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113000961"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260812",
+          "rcept_no": "20260812000047"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260706",
+          "rcept_no": "20260706000501"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260618",
+          "rcept_no": "20260618900218"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260515",
+          "rcept_no": "20260515000186"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260323",
+          "rcept_no": "20260323900413"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260312",
+          "rcept_no": "20260312000923"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260305",
+          "rcept_no": "20260305001418"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260305",
+          "rcept_no": "20260305001408"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260304",
+          "rcept_no": "20260304900919"
+        },
+        {
+          "report_nm": "주주총회소집결의              ",
+          "rcept_dt": "20260211",
+          "rcept_no": "20260211900888"
+        },
+        {
+          "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동              ",
+          "rcept_dt": "20260203",
+          "rcept_no": "20260203900617"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2080,
+        "high_price": 2085,
+        "low_price": 2080,
+        "prev_diff": 5,
+        "chg_rate": 0.24,
+        "volume": 73218,
+        "trading_value": 152523960,
+        "market_cap": 15658350000,
+        "listed_shares": 7510000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
     },
     {
       "code": "481890",
@@ -5045,7 +5899,9 @@
         "listed_shares": 6345000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0054V0",
@@ -5195,7 +6051,9 @@
         "listed_shares": 6216500,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0130H0",
@@ -5345,7 +6203,9 @@
         "listed_shares": 7700000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0197V0",
@@ -5475,7 +6335,9 @@
         "listed_shares": 9050000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0041J0",
@@ -5625,7 +6487,9 @@
         "listed_shares": 4110000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0227D0",
@@ -5755,7 +6619,9 @@
         "listed_shares": 6850000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "493790",
@@ -5905,7 +6771,166 @@
         "listed_shares": 5310000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "468760",
+      "corp_code": "01787072",
+      "name": "유진스팩10호",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2125,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 4000000,
+      "ipo_amount": 8000000000,
+      "deposit_ratio": 100.0,
+      "deposit_principal": 8000000000,
+      "krx_listed_shares": 4240000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.6,
+      "year2_deposit_rate": 2.95,
+      "year3_deposit_rate": 2.91,
+      "yearly_deposit_rates": [
+        3.6,
+        2.95,
+        2.91
+      ],
+      "liquidation_price": 2138.35,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-02-29",
+      "delisting_date": "2027-02-28",
+      "maturity_date": "2027-02-28",
+      "remaining_days": 63,
+      "yield_isa": 2.47,
+      "yield_general": 2.09,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2130.39,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내              (주권 상장폐지 우려 예고)"
+      ],
+      "dart_summary": "[20261223] 기타시장안내              (주권 상장폐지 우려 예고) / [20261223] 주식등의대량보유상황보고서(약식) / [20261215] 주주명부폐쇄기간또는기준일설정 / [20261208] 주식등의대량보유상황보고서(약식) / [20261203] 주권매매거래정지해제              (합병결정 철회) / [20261203] [기재정정]주요사항보고서(회사합병결정) / [20261203] 기업인수목적회사관련합병취소ㆍ부인사실발생 / [20261113] 분기보고서 (2026.09)",
+      "recent_disclosures": [
+        {
+          "report_nm": "기타시장안내              (주권 상장폐지 우려 예고)",
+          "rcept_dt": "20261223",
+          "rcept_no": "20261223900849"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261223",
+          "rcept_no": "20261223000704"
+        },
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20261215",
+          "rcept_no": "20261215901067"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261208",
+          "rcept_no": "20261208000101"
+        },
+        {
+          "report_nm": "주권매매거래정지해제              (합병결정 철회)",
+          "rcept_dt": "20261203",
+          "rcept_no": "20261203900687"
+        },
+        {
+          "report_nm": "[기재정정]주요사항보고서(회사합병결정)",
+          "rcept_dt": "20261203",
+          "rcept_no": "20261203000448"
+        },
+        {
+          "report_nm": "기업인수목적회사관련합병취소ㆍ부인사실발생              ",
+          "rcept_dt": "20261203",
+          "rcept_no": "20261203900679"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113000072"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260810",
+          "rcept_no": "20260810000182"
+        },
+        {
+          "report_nm": "[기재정정]주요사항보고서(회사합병결정)",
+          "rcept_dt": "20260702",
+          "rcept_no": "20260702000277"
+        },
+        {
+          "report_nm": "[첨부정정]주요사항보고서(회사합병결정)",
+          "rcept_dt": "20260701",
+          "rcept_no": "20260701000046"
+        },
+        {
+          "report_nm": "주요사항보고서(회사합병결정)",
+          "rcept_dt": "20260630",
+          "rcept_no": "20260630001109"
+        },
+        {
+          "report_nm": "주권매매거래정지              (SPAC 합병(예비심사청구대상))",
+          "rcept_dt": "20260630",
+          "rcept_no": "20260630901539"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260511",
+          "rcept_no": "20260511000478"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260327",
+          "rcept_no": "20260327901737"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2115,
+        "high_price": 2125,
+        "low_price": 2115,
+        "prev_diff": 10,
+        "chg_rate": 0.47,
+        "volume": 92478,
+        "trading_value": 196216307,
+        "market_cap": 9010000000,
+        "listed_shares": 4240000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내              (주권 상장폐지 우려 예고)"
+      ]
     },
     {
       "code": "488060",
@@ -6055,7 +7080,9 @@
         "listed_shares": 4720000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0105P0",
@@ -6205,7 +7232,323 @@
         "listed_shares": 5660000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "478110",
+      "corp_code": "01815764",
+      "name": "이베스트스팩6호",
+      "market": "KOSDAQ",
+      "krx_dept": "SPAC(소속부없음)",
+      "current_price": 2075,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 4000000,
+      "ipo_amount": 8000000000,
+      "deposit_ratio": null,
+      "deposit_principal": null,
+      "krx_listed_shares": 5020000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.35,
+      "year2_deposit_rate": 2.42,
+      "year3_deposit_rate": 3.22,
+      "yearly_deposit_rates": [
+        3.35,
+        2.42,
+        3.22
+      ],
+      "liquidation_price": 2127.37,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-07-12",
+      "delisting_date": "2027-07-12",
+      "maturity_date": "2027-07-12",
+      "remaining_days": 197,
+      "yield_isa": 4.06,
+      "yield_general": 3.43,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2104.46,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261223] 기타시장안내(관리종목지정우려종목) / [20261215] 주주명부폐쇄기간또는기준일설정 / [20261106] 분기보고서 (2026.09) / [20260812] 반기보고서 (2026.06) / [20260709] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20260708] 주식등의대량보유상황보고서(약식) / [20260515] 분기보고서 (2026.03) / [20260327] 정기주주총회결과",
+      "recent_disclosures": [
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261223",
+          "rcept_no": "20261223900557"
+        },
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20261215",
+          "rcept_no": "20261215900157"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261106",
+          "rcept_no": "20261106000039"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260812",
+          "rcept_no": "20260812000022"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260709",
+          "rcept_no": "20260709900133"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260708",
+          "rcept_no": "20260708000135"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260515",
+          "rcept_no": "20260515001106"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260327",
+          "rcept_no": "20260327901494"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260313",
+          "rcept_no": "20260313000402"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260311",
+          "rcept_no": "20260311003845"
+        },
+        {
+          "report_nm": "주주총회집중일개최사유신고              ",
+          "rcept_dt": "20260309",
+          "rcept_no": "20260309900585"
+        },
+        {
+          "report_nm": "주주총회소집결의              ",
+          "rcept_dt": "20260309",
+          "rcept_no": "20260309900538"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260306",
+          "rcept_no": "20260306901334"
+        },
+        {
+          "report_nm": "매출액또는손익구조30%(대규모법인은15%)이상변동              ",
+          "rcept_dt": "20260210",
+          "rcept_no": "20260210900923"
+        },
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20251212",
+          "rcept_no": "20251212901316"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2070,
+        "high_price": 2075,
+        "low_price": 2070,
+        "prev_diff": 5,
+        "chg_rate": 0.24,
+        "volume": 191,
+        "trading_value": 395430,
+        "market_cap": 10416500000,
+        "listed_shares": 5020000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
+    },
+    {
+      "code": "478390",
+      "corp_code": "01816268",
+      "name": "KB제29호스팩",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2085,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 6000000,
+      "ipo_amount": 12000000000,
+      "deposit_ratio": null,
+      "deposit_principal": null,
+      "krx_listed_shares": 6220000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.32,
+      "year2_deposit_rate": 2.4,
+      "year3_deposit_rate": 2.55,
+      "yearly_deposit_rates": [
+        3.32,
+        2.4,
+        2.55
+      ],
+      "liquidation_price": 2120.55,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-21",
+      "delisting_date": "2027-06-21",
+      "maturity_date": "2027-06-21",
+      "remaining_days": 176,
+      "yield_isa": 3.02,
+      "yield_general": 2.56,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2101.17,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261224] 주식등의대량보유상황보고서(약식) / [20261204] 기타시장안내(관리종목지정우려종목) / [20261111] 분기보고서 (2026.09) / [20261022] 주식등의대량보유상황보고서(약식) / [20261016] 주식등의대량보유상황보고서(약식) / [20261002] 주식등의대량보유상황보고서(약식) / [20260915] 주식등의대량보유상황보고서(약식) / [20260805] 반기보고서 (2026.06)",
+      "recent_disclosures": [
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261224",
+          "rcept_no": "20261224000121"
+        },
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261204",
+          "rcept_no": "20261204900848"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261111",
+          "rcept_no": "20261111000049"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261022",
+          "rcept_no": "20261022000401"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261016",
+          "rcept_no": "20261016000445"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261002",
+          "rcept_no": "20261002000640"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260915",
+          "rcept_no": "20260915000406"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260805",
+          "rcept_no": "20260805000250"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20260617",
+          "rcept_no": "20260617900410"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260514",
+          "rcept_no": "20260514000141"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260319",
+          "rcept_no": "20260319900928"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260311",
+          "rcept_no": "20260311003463"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260310",
+          "rcept_no": "20260310900731"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260304",
+          "rcept_no": "20260304000084"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260304",
+          "rcept_no": "20260304000081"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2075,
+        "high_price": 2085,
+        "low_price": 2075,
+        "prev_diff": 10,
+        "chg_rate": 0.48,
+        "volume": 45310,
+        "trading_value": 94245297,
+        "market_cap": 12968700000,
+        "listed_shares": 6220000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
     },
     {
       "code": "486630",
@@ -6355,7 +7698,9 @@
         "listed_shares": 5310000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "492220",
@@ -6505,7 +7850,9 @@
         "listed_shares": 6210000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0037T0",
@@ -6655,7 +8002,9 @@
         "listed_shares": 6330000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0072Z0",
@@ -6805,7 +8154,9 @@
         "listed_shares": 7885000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0209J0",
@@ -6930,7 +8281,9 @@
         "listed_shares": 7210000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "487720",
@@ -7080,7 +8433,9 @@
         "listed_shares": 4230000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "489480",
@@ -7230,7 +8585,9 @@
         "listed_shares": 6600000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "466690",
@@ -7380,7 +8737,9 @@
         "listed_shares": 5095000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0131D0",
@@ -7530,7 +8889,9 @@
         "listed_shares": 6310000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "484130",
@@ -7680,7 +9041,9 @@
         "listed_shares": 4520000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0041L0",
@@ -7830,7 +9193,9 @@
         "listed_shares": 6030000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0101C0",
@@ -7980,7 +9345,166 @@
         "listed_shares": 7740000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
+    },
+    {
+      "code": "479880",
+      "corp_code": "01818682",
+      "name": "한국제15호스팩",
+      "market": "KOSDAQ",
+      "krx_dept": "관리종목(소속부없음)",
+      "current_price": 2070,
+      "is_suspended": false,
+      "base_price": 2000,
+      "ipo_price": 2000,
+      "ipo_shares": 6250000,
+      "ipo_amount": 12500000000,
+      "deposit_ratio": null,
+      "deposit_principal": null,
+      "krx_listed_shares": 6870000,
+      "krx_cross_check_match": true,
+      "year1_deposit_rate": 3.32,
+      "year2_deposit_rate": 2.4,
+      "year3_deposit_rate": 2.55,
+      "yearly_deposit_rates": [
+        3.32,
+        2.4,
+        2.55
+      ],
+      "liquidation_price": 2120.55,
+      "liquidation_source": "공시공모가(2,000원)+공시예치이율산식",
+      "liquidation_note": null,
+      "listing_date": "2024-06-26",
+      "delisting_date": "2027-06-26",
+      "maturity_date": "2027-06-26",
+      "remaining_days": 181,
+      "yield_isa": 4.22,
+      "yield_general": 3.57,
+      "deposit_rate_after_tax": 3.0625,
+      "deposit_rate_gross": 3.62,
+      "status": "일반",
+      "invest_type": "청산",
+      "is_fair_buy": "O",
+      "fair_buy_price": 2100.62,
+      "has_merger_notice": false,
+      "merger_status": null,
+      "merger_target": null,
+      "merger_approved_at": null,
+      "first_offer_price": "미확인",
+      "second_appraisal_price": "미확인",
+      "opposing_notice_period": null,
+      "general_meeting_date": null,
+      "appraisal_exercise_period": null,
+      "merger_appraisal_info": {
+        "merger_target": null,
+        "first_offer_price": "미확인",
+        "second_appraisal_price": "미확인",
+        "opposing_notice_period": null,
+        "general_meeting_date": null,
+        "appraisal_exercise_period": null
+      },
+      "has_liquidation_notice": true,
+      "risk_disclosures": [
+        "기타시장안내(관리종목지정우려종목)"
+      ],
+      "dart_summary": "[20261224] 주식등의대량보유상황보고서(약식) / [20261218] 기업인수목적회사의예치ㆍ신탁계약내용변경 / [20261211] 기타시장안내(관리종목지정우려종목) / [20261113] 분기보고서 (2026.09) / [20260928] 주식등의대량보유상황보고서(약식) / [20260814] 반기보고서 (2026.06) / [20260515] 분기보고서 (2026.03) / [20260330] 정기주주총회결과",
+      "recent_disclosures": [
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20261224",
+          "rcept_no": "20261224000122"
+        },
+        {
+          "report_nm": "기업인수목적회사의예치ㆍ신탁계약내용변경              ",
+          "rcept_dt": "20261218",
+          "rcept_no": "20261218900706"
+        },
+        {
+          "report_nm": "기타시장안내(관리종목지정우려종목)              ",
+          "rcept_dt": "20261211",
+          "rcept_no": "20261211901029"
+        },
+        {
+          "report_nm": "분기보고서 (2026.09)",
+          "rcept_dt": "20261113",
+          "rcept_no": "20261113001052"
+        },
+        {
+          "report_nm": "주식등의대량보유상황보고서(약식)",
+          "rcept_dt": "20260928",
+          "rcept_no": "20260928000084"
+        },
+        {
+          "report_nm": "반기보고서 (2026.06)",
+          "rcept_dt": "20260814",
+          "rcept_no": "20260814002402"
+        },
+        {
+          "report_nm": "분기보고서 (2026.03)",
+          "rcept_dt": "20260515",
+          "rcept_no": "20260515000190"
+        },
+        {
+          "report_nm": "정기주주총회결과              ",
+          "rcept_dt": "20260330",
+          "rcept_no": "20260330901943"
+        },
+        {
+          "report_nm": "사업보고서 (2025.12)",
+          "rcept_dt": "20260313",
+          "rcept_no": "20260313001244"
+        },
+        {
+          "report_nm": "감사보고서제출              ",
+          "rcept_dt": "20260313",
+          "rcept_no": "20260313901686"
+        },
+        {
+          "report_nm": "의결권대리행사권유참고서류",
+          "rcept_dt": "20260313",
+          "rcept_no": "20260313001030"
+        },
+        {
+          "report_nm": "주주총회소집공고",
+          "rcept_dt": "20260313",
+          "rcept_no": "20260313001013"
+        },
+        {
+          "report_nm": "주주총회집중일개최사유신고              ",
+          "rcept_dt": "20260220",
+          "rcept_no": "20260220900569"
+        },
+        {
+          "report_nm": "주주총회소집결의              ",
+          "rcept_dt": "20260220",
+          "rcept_no": "20260220900424"
+        },
+        {
+          "report_nm": "주주명부폐쇄기간또는기준일설정              ",
+          "rcept_dt": "20251222",
+          "rcept_no": "20251222900154"
+        }
+      ],
+      "market_meta": {
+        "open_price": 2070,
+        "high_price": 2075,
+        "low_price": 2070,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 18652,
+        "trading_value": 38619497,
+        "market_cap": 14220900000,
+        "listed_shares": 6870000,
+        "par_value": 100,
+        "trade_date": "20261224"
+      },
+      "is_eligible": false,
+      "ineligible_reasons": [
+        "liquidation_notice_flag",
+        "risk_disclosure:기타시장안내(관리종목지정우려종목)"
+      ]
     },
     {
       "code": "0164H0",
@@ -8130,7 +9654,9 @@
         "listed_shares": 6750000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0200G0",
@@ -8265,7 +9791,9 @@
         "listed_shares": 8700000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "498390",
@@ -8415,7 +9943,9 @@
         "listed_shares": 4960000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     },
     {
       "code": "0127E0",
@@ -8550,7 +10080,9 @@
         "listed_shares": 6410000,
         "par_value": 100,
         "trade_date": "20261224"
-      }
+      },
+      "is_eligible": true,
+      "ineligible_reasons": []
     }
   ],
   "trade_date": "20261224",
@@ -8575,10 +10107,15 @@
     "total_spac_count": 67,
     "total_candidates": 67,
     "eligible_count": 58,
+    "ineligible_count": 9,
+    "ineligible_reason_counts": {
+      "liquidation_notice_flag": 9,
+      "risk_disclosure": 9
+    },
     "liquidation_type_count": 13,
     "merger_type_count": 42,
-    "valid_prices": 58,
-    "resolved_liquidation_count": 58,
-    "fair_buy_o_count": 55
+    "valid_prices": 67,
+    "resolved_liquidation_count": 67,
+    "fair_buy_o_count": 64
   }
 }
