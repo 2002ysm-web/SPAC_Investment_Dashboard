@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 00:55:57 KST",
+  "updated_at": "2026-12-27 16:39:07 KST",
   "count": 58,
   "items": [
     {
@@ -149,7 +149,7 @@
         "market_cap": 12596500000,
         "listed_shares": 6100000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -289,17 +289,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2045,
+        "open_price": 2040,
         "high_price": 2050,
-        "low_price": 2040,
-        "prev_diff": 10,
-        "chg_rate": 0.49,
-        "volume": 3125,
-        "trading_value": 6398205,
+        "low_price": 2035,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 6258,
+        "trading_value": 12741700,
         "market_cap": 10619000000,
         "listed_shares": 5180000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -308,7 +308,7 @@
       "name": "교보18호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1995,
+      "current_price": 1989,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -333,8 +333,8 @@
       "delisting_date": "2028-08-14",
       "maturity_date": "2028-08-14",
       "remaining_days": 596,
-      "yield_isa": 3.8,
-      "yield_general": 3.22,
+      "yield_isa": 3.99,
+      "yield_general": 3.38,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -439,17 +439,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1997,
-        "high_price": 1997,
-        "low_price": 1995,
-        "prev_diff": -2,
-        "chg_rate": -0.1,
-        "volume": 3252,
-        "trading_value": 6491811,
-        "market_cap": 10054800000,
+        "open_price": 1991,
+        "high_price": 1995,
+        "low_price": 1988,
+        "prev_diff": -6,
+        "chg_rate": -0.3,
+        "volume": 3408,
+        "trading_value": 6780898,
+        "market_cap": 10024560000,
         "listed_shares": 5040000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -458,7 +458,7 @@
       "name": "교보19호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1975,
+      "current_price": 1968,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -483,8 +483,8 @@
       "delisting_date": "2028-12-12",
       "maturity_date": "2028-12-12",
       "remaining_days": 716,
-      "yield_isa": 4.21,
-      "yield_general": 3.57,
+      "yield_isa": 4.4,
+      "yield_general": 3.73,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -589,17 +589,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1972,
-        "high_price": 1977,
-        "low_price": 1970,
-        "prev_diff": 3,
-        "chg_rate": 0.15,
-        "volume": 13305,
-        "trading_value": 26237645,
-        "market_cap": 10665000000,
+        "open_price": 1970,
+        "high_price": 1970,
+        "low_price": 1959,
+        "prev_diff": -7,
+        "chg_rate": -0.35,
+        "volume": 20592,
+        "trading_value": 40490045,
+        "market_cap": 10627200000,
         "listed_shares": 5400000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -608,7 +608,7 @@
       "name": "교보20호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1972,
+      "current_price": 1960,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -633,8 +633,8 @@
       "delisting_date": "2029-04-02",
       "maturity_date": "2029-04-02",
       "remaining_days": 827,
-      "yield_isa": 3.32,
-      "yield_general": 2.81,
+      "yield_isa": 3.6,
+      "yield_general": 3.04,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -739,17 +739,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1972,
-        "high_price": 1990,
-        "low_price": 1972,
-        "prev_diff": 0,
-        "chg_rate": 0.0,
-        "volume": 123,
-        "trading_value": 242663,
-        "market_cap": 11772840000,
+        "open_price": 1956,
+        "high_price": 1972,
+        "low_price": 1956,
+        "prev_diff": -12,
+        "chg_rate": -0.61,
+        "volume": 31,
+        "trading_value": 60939,
+        "market_cap": 11701200000,
         "listed_shares": 5970000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -758,7 +758,7 @@
       "name": "대신밸런스제19호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2065,
+      "current_price": 2060,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -783,8 +783,8 @@
       "delisting_date": "2027-11-20",
       "maturity_date": "2027-11-20",
       "remaining_days": 328,
-      "yield_isa": 3.21,
-      "yield_general": 2.71,
+      "yield_isa": 3.46,
+      "yield_general": 2.93,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -891,15 +891,15 @@
       "market_meta": {
         "open_price": 2065,
         "high_price": 2065,
-        "low_price": 2060,
-        "prev_diff": 10,
-        "chg_rate": 0.49,
-        "volume": 11313,
-        "trading_value": 23305040,
-        "market_cap": 11594975000,
+        "low_price": 2055,
+        "prev_diff": -5,
+        "chg_rate": -0.24,
+        "volume": 16478,
+        "trading_value": 33886330,
+        "market_cap": 11566900000,
         "listed_shares": 5615000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -908,7 +908,7 @@
       "name": "대신밸런스제20호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1988,
+      "current_price": 1986,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -933,8 +933,8 @@
       "delisting_date": "2029-06-05",
       "maturity_date": "2029-06-05",
       "remaining_days": 891,
-      "yield_isa": 1.99,
-      "yield_general": 1.69,
+      "yield_isa": 2.03,
+      "yield_general": 1.72,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -1034,17 +1034,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1986,
-        "high_price": 1990,
-        "low_price": 1984,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 31085,
-        "trading_value": 61816922,
-        "market_cap": 13399120000,
+        "open_price": 1987,
+        "high_price": 1988,
+        "low_price": 1978,
+        "prev_diff": -2,
+        "chg_rate": -0.1,
+        "volume": 3400,
+        "trading_value": 6753915,
+        "market_cap": 13385640000,
         "listed_shares": 6740000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1184,17 +1184,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2040,
+        "open_price": 2045,
         "high_price": 2045,
         "low_price": 2035,
-        "prev_diff": 5,
-        "chg_rate": 0.25,
-        "volume": 62801,
-        "trading_value": 128029649,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 5117,
+        "trading_value": 10427260,
         "market_cap": 12917280000,
         "listed_shares": 6332000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1203,7 +1203,7 @@
       "name": "디비금융제14호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1992,
+      "current_price": 1983,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -1228,8 +1228,8 @@
       "delisting_date": "2028-07-22",
       "maturity_date": "2028-07-22",
       "remaining_days": 573,
-      "yield_isa": 4.04,
-      "yield_general": 3.42,
+      "yield_isa": 4.34,
+      "yield_general": 3.67,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -1334,17 +1334,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1994,
-        "high_price": 1994,
-        "low_price": 1981,
-        "prev_diff": -3,
-        "chg_rate": -0.15,
-        "volume": 184,
-        "trading_value": 366663,
-        "market_cap": 10587480000,
+        "open_price": 1990,
+        "high_price": 1991,
+        "low_price": 1980,
+        "prev_diff": -9,
+        "chg_rate": -0.45,
+        "volume": 56417,
+        "trading_value": 111774697,
+        "market_cap": 10539645000,
         "listed_shares": 5315000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1484,17 +1484,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1986,
+        "open_price": 1991,
         "high_price": 2000,
-        "low_price": 1986,
+        "low_price": 1991,
         "prev_diff": 0,
         "chg_rate": 0.0,
-        "volume": 1288,
-        "trading_value": 2561429,
+        "volume": 20383,
+        "trading_value": 40584013,
         "market_cap": 11590000000,
         "listed_shares": 5795000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1503,7 +1503,7 @@
       "name": "메리츠제2호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1914,
+      "current_price": 1913,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -1528,8 +1528,8 @@
       "delisting_date": "2029-06-19",
       "maturity_date": "2029-06-19",
       "remaining_days": 905,
-      "yield_isa": 4.39,
-      "yield_general": 3.71,
+      "yield_isa": 4.41,
+      "yield_general": 3.73,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -1634,17 +1634,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1917,
-        "high_price": 1917,
-        "low_price": 1910,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 10040,
-        "trading_value": 19207140,
-        "market_cap": 13857360000,
+        "open_price": 1906,
+        "high_price": 1915,
+        "low_price": 1906,
+        "prev_diff": -1,
+        "chg_rate": -0.05,
+        "volume": 50113,
+        "trading_value": 95729874,
+        "market_cap": 13850120000,
         "listed_shares": 7240000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1653,7 +1653,7 @@
       "name": "미래에셋비전스팩10호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1956,
+      "current_price": 1967,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -1678,8 +1678,8 @@
       "delisting_date": "2028-12-23",
       "maturity_date": "2028-12-23",
       "remaining_days": 727,
-      "yield_isa": 4.44,
-      "yield_general": 3.76,
+      "yield_isa": 4.15,
+      "yield_general": 3.51,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -1784,17 +1784,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1959,
+        "open_price": 1960,
         "high_price": 1967,
-        "low_price": 1851,
-        "prev_diff": -3,
-        "chg_rate": -0.15,
-        "volume": 29855,
-        "trading_value": 57274787,
-        "market_cap": 12714000000,
+        "low_price": 1958,
+        "prev_diff": 11,
+        "chg_rate": 0.56,
+        "volume": 9979,
+        "trading_value": 19560509,
+        "market_cap": 12785500000,
         "listed_shares": 6500000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -1803,7 +1803,7 @@
       "name": "미래에셋비전스팩11호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1969,
+      "current_price": 1955,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -1828,8 +1828,8 @@
       "delisting_date": "2028-12-22",
       "maturity_date": "2028-12-22",
       "remaining_days": 726,
-      "yield_isa": 4.1,
-      "yield_general": 3.47,
+      "yield_isa": 4.47,
+      "yield_general": 3.78,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -1934,17 +1934,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1971,
-        "high_price": 1973,
-        "low_price": 1961,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 323,
-        "trading_value": 635908,
-        "market_cap": 13783000000,
+        "open_price": 1976,
+        "high_price": 1976,
+        "low_price": 1955,
+        "prev_diff": -14,
+        "chg_rate": -0.71,
+        "volume": 34485,
+        "trading_value": 67524659,
+        "market_cap": 13685000000,
         "listed_shares": 7000000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2094,7 +2094,7 @@
         "market_cap": 16881825000,
         "listed_shares": 8215000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2103,7 +2103,7 @@
       "name": "미래에셋비전스팩8호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1966,
+      "current_price": 1973,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -2128,8 +2128,8 @@
       "delisting_date": "2028-11-27",
       "maturity_date": "2028-11-27",
       "remaining_days": 701,
-      "yield_isa": 4.32,
-      "yield_general": 3.66,
+      "yield_isa": 4.13,
+      "yield_general": 3.49,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2234,17 +2234,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1964,
+        "open_price": 1974,
         "high_price": 1978,
-        "low_price": 1964,
-        "prev_diff": 2,
-        "chg_rate": 0.1,
-        "volume": 3096,
-        "trading_value": 6107359,
-        "market_cap": 12582400000,
+        "low_price": 1973,
+        "prev_diff": 7,
+        "chg_rate": 0.36,
+        "volume": 25202,
+        "trading_value": 49748959,
+        "market_cap": 12627200000,
         "listed_shares": 6400000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2253,16 +2253,16 @@
       "name": "미래에셋비전스팩9호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1996,
+      "current_price": 1995,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
       "ipo_shares": 5000000,
-      "ipo_amount": 12000000000,
+      "ipo_amount": 10000000000,
       "deposit_ratio": 83.33,
       "deposit_principal": 10000000000,
       "krx_listed_shares": 5500000,
-      "krx_cross_check_match": false,
+      "krx_cross_check_match": true,
       "year1_deposit_rate": 2.55,
       "year2_deposit_rate": 3.55,
       "year3_deposit_rate": null,
@@ -2278,8 +2278,8 @@
       "delisting_date": "2028-12-01",
       "maturity_date": "2028-12-01",
       "remaining_days": 705,
-      "yield_isa": 3.49,
-      "yield_general": 2.95,
+      "yield_isa": 3.51,
+      "yield_general": 2.97,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2384,17 +2384,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1994,
+        "open_price": 1996,
         "high_price": 1999,
-        "low_price": 1975,
-        "prev_diff": 2,
-        "chg_rate": 0.1,
-        "volume": 1498,
-        "trading_value": 2980531,
-        "market_cap": 10978000000,
+        "low_price": 1985,
+        "prev_diff": -1,
+        "chg_rate": -0.05,
+        "volume": 226,
+        "trading_value": 450771,
+        "market_cap": 10972500000,
         "listed_shares": 5500000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2403,7 +2403,7 @@
       "name": "비엔케이제3호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1988,
+      "current_price": 1980,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -2428,8 +2428,8 @@
       "delisting_date": "2028-11-21",
       "maturity_date": "2028-11-21",
       "remaining_days": 695,
-      "yield_isa": 3.9,
-      "yield_general": 3.3,
+      "yield_isa": 4.12,
+      "yield_general": 3.48,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2535,16 +2535,16 @@
       ],
       "market_meta": {
         "open_price": 1989,
-        "high_price": 1989,
+        "high_price": 1997,
         "low_price": 1980,
-        "prev_diff": 5,
-        "chg_rate": 0.25,
-        "volume": 1634,
-        "trading_value": 3241609,
-        "market_cap": 8568280000,
+        "prev_diff": -8,
+        "chg_rate": -0.4,
+        "volume": 18080,
+        "trading_value": 35798531,
+        "market_cap": 8533800000,
         "listed_shares": 4310000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2553,7 +2553,7 @@
       "name": "삼성스팩10호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1981,
+      "current_price": 1979,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -2578,8 +2578,8 @@
       "delisting_date": "2028-08-21",
       "maturity_date": "2028-08-21",
       "remaining_days": 603,
-      "yield_isa": 4.19,
-      "yield_general": 3.55,
+      "yield_isa": 4.26,
+      "yield_general": 3.6,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2684,17 +2684,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1984,
-        "high_price": 1984,
+        "open_price": 1975,
+        "high_price": 1980,
         "low_price": 1975,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 1073,
-        "trading_value": 2126467,
-        "market_cap": 14897120000,
+        "prev_diff": -2,
+        "chg_rate": -0.1,
+        "volume": 2954,
+        "trading_value": 5843374,
+        "market_cap": 14882080000,
         "listed_shares": 7520000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2703,7 +2703,7 @@
       "name": "삼성스팩11호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1981,
+      "current_price": 1983,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -2728,8 +2728,8 @@
       "delisting_date": "2028-09-30",
       "maturity_date": "2028-09-30",
       "remaining_days": 643,
-      "yield_isa": 4.19,
-      "yield_general": 3.54,
+      "yield_isa": 4.13,
+      "yield_general": 3.49,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2834,17 +2834,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1986,
-        "high_price": 1986,
-        "low_price": 1981,
-        "prev_diff": 4,
-        "chg_rate": 0.2,
-        "volume": 5039,
-        "trading_value": 9986947,
-        "market_cap": 11410560000,
+        "open_price": 1988,
+        "high_price": 1988,
+        "low_price": 1972,
+        "prev_diff": 2,
+        "chg_rate": 0.1,
+        "volume": 21489,
+        "trading_value": 42398777,
+        "market_cap": 11422080000,
         "listed_shares": 5760000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -2853,7 +2853,7 @@
       "name": "삼성스팩12호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1973,
+      "current_price": 1974,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -2878,8 +2878,8 @@
       "delisting_date": "2028-11-28",
       "maturity_date": "2028-11-28",
       "remaining_days": 702,
-      "yield_isa": 4.3,
-      "yield_general": 3.63,
+      "yield_isa": 4.27,
+      "yield_general": 3.61,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -2984,17 +2984,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1994,
-        "high_price": 1994,
-        "low_price": 1966,
-        "prev_diff": 8,
-        "chg_rate": 0.41,
-        "volume": 16861,
-        "trading_value": 33443032,
-        "market_cap": 12982340000,
+        "open_price": 1973,
+        "high_price": 1975,
+        "low_price": 1969,
+        "prev_diff": 1,
+        "chg_rate": 0.05,
+        "volume": 18832,
+        "trading_value": 37124653,
+        "market_cap": 12988920000,
         "listed_shares": 6580000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3003,7 +3003,7 @@
       "name": "삼성스팩13호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1960,
+      "current_price": 1959,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -3028,8 +3028,8 @@
       "delisting_date": "2029-01-21",
       "maturity_date": "2029-01-21",
       "remaining_days": 756,
-      "yield_isa": 3.03,
-      "yield_general": 2.56,
+      "yield_isa": 3.06,
+      "yield_general": 2.59,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -3134,17 +3134,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1965,
-        "high_price": 1965,
+        "open_price": 1960,
+        "high_price": 1962,
         "low_price": 1957,
-        "prev_diff": 3,
-        "chg_rate": 0.15,
-        "volume": 6959,
-        "trading_value": 13625664,
-        "market_cap": 14406000000,
+        "prev_diff": -1,
+        "chg_rate": -0.05,
+        "volume": 16928,
+        "trading_value": 33150478,
+        "market_cap": 14398650000,
         "listed_shares": 7350000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3158,11 +3158,11 @@
       "base_price": 2000,
       "ipo_price": 2000,
       "ipo_shares": 5800000,
-      "ipo_amount": 15000000000,
+      "ipo_amount": 11600000000,
       "deposit_ratio": null,
       "deposit_principal": null,
       "krx_listed_shares": 6068000,
-      "krx_cross_check_match": false,
+      "krx_cross_check_match": true,
       "year1_deposit_rate": 2.82,
       "year2_deposit_rate": 3.39,
       "year3_deposit_rate": null,
@@ -3286,15 +3286,15 @@
       "market_meta": {
         "open_price": 2030,
         "high_price": 2030,
-        "low_price": 2020,
-        "prev_diff": 10,
-        "chg_rate": 0.5,
-        "volume": 7246,
-        "trading_value": 14653270,
+        "low_price": 2010,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 19367,
+        "trading_value": 39124880,
         "market_cap": 12318040000,
         "listed_shares": 6068000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3303,7 +3303,7 @@
       "name": "신영스팩12호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1884,
+      "current_price": 1887,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -3328,8 +3328,8 @@
       "delisting_date": "2029-12-03",
       "maturity_date": "2029-12-03",
       "remaining_days": 1072,
-      "yield_isa": 3.91,
-      "yield_general": 3.31,
+      "yield_isa": 3.86,
+      "yield_general": 3.26,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -3405,16 +3405,16 @@
       ],
       "market_meta": {
         "open_price": 1883,
-        "high_price": 1885,
+        "high_price": 1891,
         "low_price": 1883,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 66769,
-        "trading_value": 125786848,
-        "market_cap": 11972820000,
+        "prev_diff": 3,
+        "chg_rate": 0.16,
+        "volume": 42259,
+        "trading_value": 79673880,
+        "market_cap": 11991885000,
         "listed_shares": 6355000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3554,17 +3554,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2037,
+        "open_price": 2030,
         "high_price": 2040,
         "low_price": 2030,
-        "prev_diff": 10,
-        "chg_rate": 0.49,
-        "volume": 4083,
-        "trading_value": 8292346,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 14975,
+        "trading_value": 30409130,
         "market_cap": 11505600000,
         "listed_shares": 5640000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3573,7 +3573,7 @@
       "name": "신한제15호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2050,
+      "current_price": 2045,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -3598,8 +3598,8 @@
       "delisting_date": "2027-11-15",
       "maturity_date": "2027-11-15",
       "remaining_days": 323,
-      "yield_isa": 4.29,
-      "yield_general": 3.63,
+      "yield_isa": 4.55,
+      "yield_general": 3.85,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -3704,17 +3704,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2050,
-        "high_price": 2055,
-        "low_price": 2045,
-        "prev_diff": 5,
-        "chg_rate": 0.24,
-        "volume": 6073,
-        "trading_value": 12435010,
-        "market_cap": 8917500000,
+        "open_price": 2040,
+        "high_price": 2045,
+        "low_price": 2030,
+        "prev_diff": -5,
+        "chg_rate": -0.24,
+        "volume": 15863,
+        "trading_value": 32328080,
+        "market_cap": 8895750000,
         "listed_shares": 4350000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3723,7 +3723,7 @@
       "name": "신한제16호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1986,
+      "current_price": 1982,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -3748,8 +3748,8 @@
       "delisting_date": "2028-05-29",
       "maturity_date": "2028-05-29",
       "remaining_days": 519,
-      "yield_isa": 4.61,
-      "yield_general": 3.9,
+      "yield_isa": 4.75,
+      "yield_general": 4.02,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -3854,17 +3854,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1988,
-        "high_price": 1990,
-        "low_price": 1986,
-        "prev_diff": -2,
-        "chg_rate": -0.1,
-        "volume": 9390,
-        "trading_value": 18675600,
-        "market_cap": 11161320000,
+        "open_price": 1983,
+        "high_price": 1983,
+        "low_price": 1980,
+        "prev_diff": -4,
+        "chg_rate": -0.2,
+        "volume": 10492,
+        "trading_value": 20781247,
+        "market_cap": 11138840000,
         "listed_shares": 5620000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -3873,7 +3873,7 @@
       "name": "신한제17호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1950,
+      "current_price": 1951,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -3898,8 +3898,8 @@
       "delisting_date": "2029-04-01",
       "maturity_date": "2029-04-01",
       "remaining_days": 826,
-      "yield_isa": 3.45,
-      "yield_general": 2.91,
+      "yield_isa": 3.42,
+      "yield_general": 2.89,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -4004,17 +4004,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1954,
+        "open_price": 1950,
         "high_price": 1954,
         "low_price": 1950,
-        "prev_diff": 2,
-        "chg_rate": 0.1,
-        "volume": 11,
-        "trading_value": 21464,
-        "market_cap": 10413000000,
+        "prev_diff": 1,
+        "chg_rate": 0.05,
+        "volume": 865,
+        "trading_value": 1687210,
+        "market_cap": 10418340000,
         "listed_shares": 5340000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4023,7 +4023,7 @@
       "name": "신한제18호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1938,
+      "current_price": 1941,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -4048,8 +4048,8 @@
       "delisting_date": "2029-04-30",
       "maturity_date": "2029-04-30",
       "remaining_days": 855,
-      "yield_isa": 3.61,
-      "yield_general": 3.05,
+      "yield_isa": 3.54,
+      "yield_general": 2.99,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -4154,17 +4154,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1938,
+        "open_price": 1942,
         "high_price": 1942,
-        "low_price": 1937,
-        "prev_diff": 0,
-        "chg_rate": 0.0,
-        "volume": 23973,
-        "trading_value": 46481526,
-        "market_cap": 10891560000,
+        "low_price": 1932,
+        "prev_diff": 3,
+        "chg_rate": 0.15,
+        "volume": 11895,
+        "trading_value": 23053435,
+        "market_cap": 10908420000,
         "listed_shares": 5620000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4314,7 +4314,7 @@
         "market_cap": 12055500000,
         "listed_shares": 4230000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4360,14 +4360,14 @@
       "merger_status": "합병추진",
       "merger_target": "주식회사 셀트릭스",
       "merger_approved_at": "2026-10-22",
-      "first_offer_price": 4336,
+      "first_offer_price": 2046,
       "second_appraisal_price": 2046,
       "opposing_notice_period": "2026-11-02 ~ 2026-11-16",
       "general_meeting_date": "2026-11-17",
       "appraisal_exercise_period": "2026-11-17 ~ 2026-12-07",
       "merger_appraisal_info": {
         "merger_target": "주식회사 셀트릭스",
-        "first_offer_price": 4336,
+        "first_offer_price": 2046,
         "second_appraisal_price": 2046,
         "opposing_notice_period": "2026-11-02 ~ 2026-11-16",
         "general_meeting_date": "2026-11-17",
@@ -4464,7 +4464,7 @@
         "market_cap": 9029800000,
         "listed_shares": 5980000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4473,7 +4473,7 @@
       "name": "아이엠스팩1호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1873,
+      "current_price": 1875,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -4498,8 +4498,8 @@
       "delisting_date": "2029-11-04",
       "maturity_date": "2029-11-04",
       "remaining_days": 1043,
-      "yield_isa": 4.66,
-      "yield_general": 3.94,
+      "yield_isa": 4.62,
+      "yield_general": 3.91,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -4604,17 +4604,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1872,
+        "open_price": 1869,
         "high_price": 1875,
-        "low_price": 1868,
-        "prev_diff": 0,
-        "chg_rate": 0.0,
-        "volume": 36785,
-        "trading_value": 68733024,
-        "market_cap": 9814520000,
+        "low_price": 1869,
+        "prev_diff": 2,
+        "chg_rate": 0.11,
+        "volume": 27157,
+        "trading_value": 50886885,
+        "market_cap": 9825000000,
         "listed_shares": 5240000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4623,7 +4623,7 @@
       "name": "에스케이증권제13호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2070,
+      "current_price": 2075,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -4648,8 +4648,8 @@
       "delisting_date": "2027-07-25",
       "maturity_date": "2027-07-25",
       "remaining_days": 210,
-      "yield_isa": 4.2,
-      "yield_general": 3.55,
+      "yield_isa": 3.82,
+      "yield_general": 3.23,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -4754,17 +4754,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2065,
-        "high_price": 2070,
-        "low_price": 2060,
-        "prev_diff": 10,
-        "chg_rate": 0.49,
-        "volume": 8214,
-        "trading_value": 16996270,
-        "market_cap": 9149400000,
+        "open_price": 2070,
+        "high_price": 2075,
+        "low_price": 2070,
+        "prev_diff": 5,
+        "chg_rate": 0.24,
+        "volume": 49108,
+        "trading_value": 101665660,
+        "market_cap": 9171500000,
         "listed_shares": 4420000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4773,7 +4773,7 @@
       "name": "에스케이증권제14호기업인수목적",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1878,
+      "current_price": 1876,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -4798,8 +4798,8 @@
       "delisting_date": "2029-10-27",
       "maturity_date": "2029-10-27",
       "remaining_days": 1035,
-      "yield_isa": 3.79,
-      "yield_general": 3.21,
+      "yield_isa": 3.83,
+      "yield_general": 3.24,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -4884,17 +4884,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1873,
-        "high_price": 1881,
+        "open_price": 1879,
+        "high_price": 1880,
         "low_price": 1871,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 48749,
-        "trading_value": 91373882,
-        "market_cap": 12526260000,
+        "prev_diff": -2,
+        "chg_rate": -0.11,
+        "volume": 65700,
+        "trading_value": 122995073,
+        "market_cap": 12512920000,
         "listed_shares": 6670000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -4903,7 +4903,7 @@
       "name": "엔에이치스팩31호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2070,
+      "current_price": 2067,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -4928,8 +4928,8 @@
       "delisting_date": "2027-07-26",
       "maturity_date": "2027-07-26",
       "remaining_days": 211,
-      "yield_isa": 4.06,
-      "yield_general": 3.43,
+      "yield_isa": 4.28,
+      "yield_general": 3.62,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -5034,17 +5034,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2065,
+        "open_price": 2070,
         "high_price": 2070,
         "low_price": 2065,
-        "prev_diff": 5,
-        "chg_rate": 0.24,
-        "volume": 18998,
-        "trading_value": 39241420,
-        "market_cap": 13134150000,
+        "prev_diff": -3,
+        "chg_rate": -0.14,
+        "volume": 45136,
+        "trading_value": 93232859,
+        "market_cap": 13115115000,
         "listed_shares": 6345000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5053,7 +5053,7 @@
       "name": "엔에이치스팩32호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1998,
+      "current_price": 1993,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -5078,8 +5078,8 @@
       "delisting_date": "2028-12-05",
       "maturity_date": "2028-12-05",
       "remaining_days": 709,
-      "yield_isa": 3.25,
-      "yield_general": 2.75,
+      "yield_isa": 3.38,
+      "yield_general": 2.86,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -5184,17 +5184,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1999,
-        "high_price": 1999,
-        "low_price": 1998,
-        "prev_diff": -1,
-        "chg_rate": -0.05,
-        "volume": 6093,
-        "trading_value": 12174905,
-        "market_cap": 12420567000,
+        "open_price": 1998,
+        "high_price": 2005,
+        "low_price": 1988,
+        "prev_diff": -5,
+        "chg_rate": -0.25,
+        "volume": 14539,
+        "trading_value": 28903931,
+        "market_cap": 12389484500,
         "listed_shares": 6216500,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5334,17 +5334,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1967,
-        "high_price": 1967,
+        "open_price": 1968,
+        "high_price": 1968,
         "low_price": 1961,
-        "prev_diff": -1,
-        "chg_rate": -0.05,
-        "volume": 3399,
-        "trading_value": 6668327,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 1354,
+        "trading_value": 2656086,
         "market_cap": 15107400000,
         "listed_shares": 7700000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5353,16 +5353,16 @@
       "name": "엔에이치스팩34호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1895,
+      "current_price": 1896,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
       "ipo_shares": 8500000,
-      "ipo_amount": 12700000000,
+      "ipo_amount": 17000000000,
       "deposit_ratio": null,
       "deposit_principal": null,
       "krx_listed_shares": 9050000,
-      "krx_cross_check_match": false,
+      "krx_cross_check_match": true,
       "year1_deposit_rate": 2.0,
       "year2_deposit_rate": null,
       "year3_deposit_rate": null,
@@ -5378,8 +5378,8 @@
       "delisting_date": "2029-09-10",
       "maturity_date": "2029-09-10",
       "remaining_days": 988,
-      "yield_isa": 3.61,
-      "yield_general": 3.05,
+      "yield_isa": 3.59,
+      "yield_general": 3.04,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -5464,17 +5464,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1890,
-        "high_price": 1902,
-        "low_price": 1884,
-        "prev_diff": -2,
-        "chg_rate": -0.11,
-        "volume": 11730,
-        "trading_value": 22178212,
-        "market_cap": 17149750000,
+        "open_price": 1885,
+        "high_price": 1900,
+        "low_price": 1881,
+        "prev_diff": 1,
+        "chg_rate": 0.05,
+        "volume": 59726,
+        "trading_value": 112663053,
+        "market_cap": 17158800000,
         "listed_shares": 9050000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5483,7 +5483,7 @@
       "name": "엘에스스팩1호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1977,
+      "current_price": 1976,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -5508,8 +5508,8 @@
       "delisting_date": "2028-07-22",
       "maturity_date": "2028-07-22",
       "remaining_days": 573,
-      "yield_isa": 4.53,
-      "yield_general": 3.84,
+      "yield_isa": 4.57,
+      "yield_general": 3.86,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -5614,17 +5614,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1979,
-        "high_price": 1979,
-        "low_price": 1972,
+        "open_price": 1984,
+        "high_price": 1987,
+        "low_price": 1976,
         "prev_diff": -1,
         "chg_rate": -0.05,
-        "volume": 13324,
-        "trading_value": 26319661,
-        "market_cap": 8125470000,
+        "volume": 5614,
+        "trading_value": 11099919,
+        "market_cap": 8121360000,
         "listed_shares": 4110000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5633,7 +5633,7 @@
       "name": "우리투자제1호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1860,
+      "current_price": 1863,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -5658,8 +5658,8 @@
       "delisting_date": "2029-12-14",
       "maturity_date": "2029-12-14",
       "remaining_days": 1083,
-      "yield_isa": 4.75,
-      "yield_general": 4.02,
+      "yield_isa": 4.69,
+      "yield_general": 3.97,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -5745,16 +5745,16 @@
       ],
       "market_meta": {
         "open_price": 1858,
-        "high_price": 1862,
-        "low_price": 1856,
-        "prev_diff": 0,
-        "chg_rate": 0.0,
-        "volume": 56816,
-        "trading_value": 105611055,
-        "market_cap": 12741000000,
+        "high_price": 1864,
+        "low_price": 1858,
+        "prev_diff": 3,
+        "chg_rate": 0.16,
+        "volume": 152629,
+        "trading_value": 284207213,
+        "market_cap": 12761550000,
         "listed_shares": 6850000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -5896,15 +5896,15 @@
       "market_meta": {
         "open_price": 2030,
         "high_price": 2030,
-        "low_price": 2020,
-        "prev_diff": 10,
-        "chg_rate": 0.5,
-        "volume": 1566,
-        "trading_value": 3166500,
+        "low_price": 2025,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 2451,
+        "trading_value": 4963390,
         "market_cap": 10779300000,
         "listed_shares": 5310000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6044,17 +6044,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2050,
+        "open_price": 2045,
         "high_price": 2050,
-        "low_price": 2045,
+        "low_price": 2040,
         "prev_diff": 0,
         "chg_rate": 0.0,
-        "volume": 6738,
-        "trading_value": 13809395,
+        "volume": 18518,
+        "trading_value": 37865965,
         "market_cap": 9676000000,
         "listed_shares": 4720000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6063,7 +6063,7 @@
       "name": "유진스팩12호",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1970,
+      "current_price": 1963,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -6088,8 +6088,8 @@
       "delisting_date": "2028-12-11",
       "maturity_date": "2028-12-11",
       "remaining_days": 715,
-      "yield_isa": 4.36,
-      "yield_general": 3.68,
+      "yield_isa": 4.55,
+      "yield_general": 3.85,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -6194,17 +6194,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1963,
-        "high_price": 1970,
-        "low_price": 1963,
-        "prev_diff": 7,
-        "chg_rate": 0.36,
-        "volume": 2638,
-        "trading_value": 5191326,
-        "market_cap": 11150200000,
+        "open_price": 1964,
+        "high_price": 1965,
+        "low_price": 1961,
+        "prev_diff": -7,
+        "chg_rate": -0.36,
+        "volume": 24027,
+        "trading_value": 47162325,
+        "market_cap": 11110580000,
         "listed_shares": 5660000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6344,17 +6344,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2055,
+        "open_price": 2045,
         "high_price": 2055,
-        "low_price": 2050,
+        "low_price": 2035,
         "prev_diff": 0,
         "chg_rate": 0.0,
-        "volume": 105,
-        "trading_value": 215270,
+        "volume": 4045,
+        "trading_value": 8252635,
         "market_cap": 10912050000,
         "listed_shares": 5310000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6363,7 +6363,7 @@
       "name": "KB제31호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2035,
+      "current_price": 2040,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -6388,8 +6388,8 @@
       "delisting_date": "2027-12-12",
       "maturity_date": "2027-12-12",
       "remaining_days": 350,
-      "yield_isa": 4.4,
-      "yield_general": 3.72,
+      "yield_isa": 4.15,
+      "yield_general": 3.51,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -6494,17 +6494,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2045,
+        "open_price": 2050,
         "high_price": 2050,
-        "low_price": 2035,
-        "prev_diff": -15,
-        "chg_rate": -0.73,
-        "volume": 54,
-        "trading_value": 110547,
-        "market_cap": 12637350000,
+        "low_price": 2030,
+        "prev_diff": 5,
+        "chg_rate": 0.25,
+        "volume": 11211,
+        "trading_value": 22763605,
+        "market_cap": 12668400000,
         "listed_shares": 6210000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6513,7 +6513,7 @@
       "name": "KB제32호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1996,
+      "current_price": 1993,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -6538,8 +6538,8 @@
       "delisting_date": "2028-07-04",
       "maturity_date": "2028-07-04",
       "remaining_days": 555,
-      "yield_isa": 3.8,
-      "yield_general": 3.22,
+      "yield_isa": 3.9,
+      "yield_general": 3.3,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -6644,17 +6644,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2005,
-        "high_price": 2005,
+        "open_price": 1996,
+        "high_price": 1996,
         "low_price": 1980,
-        "prev_diff": 2,
-        "chg_rate": 0.1,
-        "volume": 3626,
-        "trading_value": 7244169,
-        "market_cap": 12634680000,
+        "prev_diff": -3,
+        "chg_rate": -0.15,
+        "volume": 13501,
+        "trading_value": 26746051,
+        "market_cap": 12615690000,
         "listed_shares": 6330000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6663,7 +6663,7 @@
       "name": "KB제33호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1961,
+      "current_price": 1956,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -6688,8 +6688,8 @@
       "delisting_date": "2028-09-30",
       "maturity_date": "2028-09-30",
       "remaining_days": 643,
-      "yield_isa": 4.55,
-      "yield_general": 3.85,
+      "yield_isa": 4.7,
+      "yield_general": 3.98,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -6795,16 +6795,16 @@
       ],
       "market_meta": {
         "open_price": 1963,
-        "high_price": 1965,
-        "low_price": 1953,
-        "prev_diff": -3,
-        "chg_rate": -0.15,
-        "volume": 10639,
-        "trading_value": 20833976,
-        "market_cap": 15462485000,
+        "high_price": 1968,
+        "low_price": 1954,
+        "prev_diff": -5,
+        "chg_rate": -0.25,
+        "volume": 13113,
+        "trading_value": 25689236,
+        "market_cap": 15423060000,
         "listed_shares": 7885000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -6813,7 +6813,7 @@
       "name": "KB제34호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1888,
+      "current_price": 1887,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -6838,8 +6838,8 @@
       "delisting_date": "2029-09-22",
       "maturity_date": "2029-09-22",
       "remaining_days": 1000,
-      "yield_isa": 4.02,
-      "yield_general": 3.4,
+      "yield_isa": 4.04,
+      "yield_general": 3.42,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -6921,15 +6921,15 @@
       "market_meta": {
         "open_price": 1894,
         "high_price": 1894,
-        "low_price": 1884,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 7736,
-        "trading_value": 14620199,
-        "market_cap": 13612480000,
+        "low_price": 1881,
+        "prev_diff": -1,
+        "chg_rate": -0.05,
+        "volume": 16581,
+        "trading_value": 31239666,
+        "market_cap": 13605270000,
         "listed_shares": 7210000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7079,7 +7079,7 @@
         "market_cap": 9284850000,
         "listed_shares": 4230000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7229,7 +7229,7 @@
         "market_cap": 14520000000,
         "listed_shares": 6600000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7238,7 +7238,7 @@
       "name": "키움히어로제1호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 2030,
+      "current_price": 2025,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -7263,8 +7263,8 @@
       "delisting_date": "2028-12-12",
       "maturity_date": "2028-12-12",
       "remaining_days": 716,
-      "yield_isa": 2.77,
-      "yield_general": 2.35,
+      "yield_isa": 2.9,
+      "yield_general": 2.46,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -7369,17 +7369,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2025,
-        "high_price": 2030,
+        "open_price": 2010,
+        "high_price": 2025,
         "low_price": 2010,
-        "prev_diff": 5,
-        "chg_rate": 0.25,
-        "volume": 119,
-        "trading_value": 241430,
-        "market_cap": 10342850000,
+        "prev_diff": -5,
+        "chg_rate": -0.25,
+        "volume": 690,
+        "trading_value": 1389590,
+        "market_cap": 10317375000,
         "listed_shares": 5095000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7388,7 +7388,7 @@
       "name": "키움히어로제2호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1958,
+      "current_price": 1961,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -7413,8 +7413,8 @@
       "delisting_date": "2029-04-23",
       "maturity_date": "2029-04-23",
       "remaining_days": 848,
-      "yield_isa": 2.9,
-      "yield_general": 2.45,
+      "yield_isa": 2.83,
+      "yield_general": 2.39,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -7519,17 +7519,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1951,
-        "high_price": 1963,
-        "low_price": 1947,
-        "prev_diff": 9,
-        "chg_rate": 0.46,
-        "volume": 11237,
-        "trading_value": 22036099,
-        "market_cap": 12354980000,
+        "open_price": 1958,
+        "high_price": 1961,
+        "low_price": 1953,
+        "prev_diff": 3,
+        "chg_rate": 0.15,
+        "volume": 1141,
+        "trading_value": 2229641,
+        "market_cap": 12373910000,
         "listed_shares": 6310000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7669,17 +7669,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2040,
+        "open_price": 2035,
         "high_price": 2040,
         "low_price": 2035,
         "prev_diff": 0,
         "chg_rate": 0.0,
-        "volume": 51,
-        "trading_value": 103810,
+        "volume": 12546,
+        "trading_value": 25578710,
         "market_cap": 9220800000,
         "listed_shares": 4520000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7822,14 +7822,14 @@
         "open_price": 1991,
         "high_price": 1991,
         "low_price": 1983,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 370,
-        "trading_value": 736157,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 9683,
+        "trading_value": 19239315,
         "market_cap": 12005730000,
         "listed_shares": 6030000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7969,17 +7969,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1964,
-        "high_price": 1964,
-        "low_price": 1957,
-        "prev_diff": -2,
-        "chg_rate": -0.1,
-        "volume": 22215,
-        "trading_value": 43549662,
+        "open_price": 1970,
+        "high_price": 1970,
+        "low_price": 1959,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 14492,
+        "trading_value": 28403081,
         "market_cap": 15170400000,
         "listed_shares": 7740000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -7988,7 +7988,7 @@
       "name": "한국제16호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1923,
+      "current_price": 1925,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -8013,8 +8013,8 @@
       "delisting_date": "2029-06-30",
       "maturity_date": "2029-06-30",
       "remaining_days": 916,
-      "yield_isa": 4.14,
-      "yield_general": 3.51,
+      "yield_isa": 4.1,
+      "yield_general": 3.47,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -8119,17 +8119,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1919,
+        "open_price": 1914,
         "high_price": 1926,
-        "low_price": 1914,
-        "prev_diff": 4,
-        "chg_rate": 0.21,
-        "volume": 6197,
-        "trading_value": 11890403,
-        "market_cap": 12980250000,
+        "low_price": 1912,
+        "prev_diff": 2,
+        "chg_rate": 0.1,
+        "volume": 6958,
+        "trading_value": 13392913,
+        "market_cap": 12993750000,
         "listed_shares": 6750000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -8138,7 +8138,7 @@
       "name": "한국제17호스팩",
       "market": "KOSDAQ",
       "krx_dept": "SPAC(소속부없음)",
-      "current_price": 1889,
+      "current_price": 1888,
       "is_suspended": false,
       "base_price": 2000,
       "ipo_price": 2000,
@@ -8163,8 +8163,8 @@
       "delisting_date": "2029-09-22",
       "maturity_date": "2029-09-22",
       "remaining_days": 1000,
-      "yield_isa": 4.51,
-      "yield_general": 3.82,
+      "yield_isa": 4.53,
+      "yield_general": 3.83,
       "deposit_rate_after_tax": 3.0625,
       "deposit_rate_gross": 3.62,
       "status": "일반",
@@ -8254,17 +8254,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 1891,
-        "high_price": 1891,
-        "low_price": 1881,
-        "prev_diff": 1,
-        "chg_rate": 0.05,
-        "volume": 16532,
-        "trading_value": 31176934,
-        "market_cap": 16434300000,
+        "open_price": 1890,
+        "high_price": 1897,
+        "low_price": 1885,
+        "prev_diff": -1,
+        "chg_rate": -0.05,
+        "volume": 26847,
+        "trading_value": 50670648,
+        "market_cap": 16425600000,
         "listed_shares": 8700000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -8404,17 +8404,17 @@
         }
       ],
       "market_meta": {
-        "open_price": 2030,
-        "high_price": 2090,
-        "low_price": 2030,
-        "prev_diff": 10,
-        "chg_rate": 0.49,
-        "volume": 169106,
-        "trading_value": 348495873,
+        "open_price": 0,
+        "high_price": 0,
+        "low_price": 0,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 0,
+        "trading_value": 0,
         "market_cap": 10168000000,
         "listed_shares": 4960000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     },
     {
@@ -8539,21 +8539,21 @@
         }
       ],
       "market_meta": {
-        "open_price": 1888,
+        "open_price": 1890,
         "high_price": 1890,
-        "low_price": 1884,
-        "prev_diff": 2,
-        "chg_rate": 0.11,
-        "volume": 9813,
-        "trading_value": 18521709,
+        "low_price": 1882,
+        "prev_diff": 0,
+        "chg_rate": 0.0,
+        "volume": 29020,
+        "trading_value": 54729457,
         "market_cap": 12095670000,
         "listed_shares": 6410000,
         "par_value": 100,
-        "trade_date": "20261223"
+        "trade_date": "20261224"
       }
     }
   ],
-  "trade_date": "20261223",
+  "trade_date": "20261224",
   "deposit_rate_gross": 3.62,
   "deposit_rate_after_tax": 3.0625,
   "bok_deposit_rates": {
@@ -8575,6 +8575,7 @@
     "total_spac_count": 68,
     "total_candidates": 68,
     "eligible_count": 58,
+    "dropped_count": 10,
     "liquidation_type_count": 13,
     "merger_type_count": 42,
     "valid_prices": 58,
