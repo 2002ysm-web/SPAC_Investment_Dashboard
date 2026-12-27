@@ -39,6 +39,7 @@ EXCLUDE_DELISTING_NOTICE = os.environ.get("EXCLUDE_DELISTING_NOTICE", "true").st
 }
 
 EXCLUDED_SPAC_CODES: set[str] = set()
+EXCLUDED_SPAC_NAMES: set[str] = {"아인스팩"}
 
 KST = timezone(timedelta(hours=9))
 HEADERS = {
@@ -93,6 +94,20 @@ def normalize_name(name: Any) -> str:
     s = re.sub(r"^KB", "케이비", s, flags=re.IGNORECASE)
     s = re.sub(r"^IBKS", "아이비케이에스", s, flags=re.IGNORECASE)
     return s.lower()
+
+
+def is_excluded_spac_name(name: Any) -> bool:
+    norm = normalize_name(name)
+    if not norm:
+        return False
+    return norm in {normalize_name(x) for x in EXCLUDED_SPAC_NAMES}
+
+
+def is_spac_name_candidate(name: Any) -> bool:
+    s = str(name or "").strip()
+    if not s or is_excluded_spac_name(s):
+        return False
+    return bool(re.search(r"(스팩|기업인수목적|SPAC)", s, flags=re.IGNORECASE))
 
 
 def parse_krw_amount(val: Any) -> int | None:
@@ -219,8 +234,9 @@ def is_krx_spac_dept(dept_val: Any) -> bool:
     if not norm_dept:
         return False
     return (
-        norm_dept in {"SPAC(소속부없음)", "SPAC"}
+        norm_dept in {"SPAC(소속부없음)", "SPAC", "스팩(소속부없음)", "스팩"}
         or norm_dept.startswith("SPAC(")
+        or norm_dept.startswith("스팩(")
         or ("SPAC" in norm_dept and "소속부없음" in norm_dept)
     )
 
@@ -232,7 +248,18 @@ def is_admin_spac_dept(dept_val: Any, name_val: Any = "") -> bool:
     is_admin_dept = norm_dept == "관리종목(소속부없음)" or (
         "관리종목" in norm_dept and "소속부없음" in norm_dept
     )
-    return bool(is_admin_dept and ("스팩" in str(name_val or "")))
+    return bool(is_admin_dept and is_spac_name_candidate(name_val))
+
+
+def is_eligible_spac_classification(dept_val: Any, name_val: Any = "") -> bool:
+    if is_excluded_spac_name(name_val):
+        return False
+    if is_krx_spac_dept(dept_val) or is_admin_spac_dept(dept_val, name_val):
+        return True
+    # KRX 소속부가 공란인 예외 케이스에서만 명칭 기준 보조 매칭 허용
+    if not normalize_krx_dept(dept_val) and is_spac_name_candidate(name_val):
+        return True
+    return False
 
 
 def _extract_dept_value(row: dict[str, Any], fallback: str = "") -> str:
@@ -602,6 +629,7 @@ def get_krx_spac_market_data(
             base_rows = _fetch_krx_web_bld_rows(
                 session, "dbms/MDC/STAT/standard/MDCSTAT01901", used_date, mkt_id
             )
+            mkt_default = "KOSPI" if mkt_id == "STK" else "KOSDAQ"
             for r in base_rows:
                 c = normalize_code(r.get("ISU_SRT_CD") or r.get("종목코드") or r.get("ISU_CD"))
                 if not c:
@@ -610,6 +638,7 @@ def get_krx_spac_market_data(
                 dept_val = _extract_dept_value(r, prev_b.get("SECT_TP_NM", ""))
                 base_info_map[c] = {
                     "SECT_TP_NM": dept_val,
+                    "MKT_NM": str(r.get("MKT_NM") or prev_b.get("MKT_NM") or mkt_default).strip(),
                     "ISU_ABBRV": str(
                         r.get("ISU_ABBRV") or r.get("ISU_NM") or r.get("종목명") or prev_b.get("ISU_ABBRV") or ""
                     ).strip(),
@@ -655,7 +684,8 @@ def get_krx_spac_market_data(
             continue
         info = info_by_code.get(code, {})
         q_info = quote_by_code.get(code, {})
-        dept = _extract_dept_value(info, _extract_dept_value(q_info, ""))
+        prev_r = prev_by_code.get(code, {})
+        dept = _extract_dept_value(info, _extract_dept_value(q_info, str(prev_r.get("krx_dept") or "")))
 
         name = str(
             info.get("ISU_ABBRV")
@@ -663,13 +693,14 @@ def get_krx_spac_market_data(
             or info.get("종목명")
             or info.get("회사명")
             or q_info.get("name")
+            or prev_r.get("name")
             or ""
         ).strip()
-        if not name or not (is_krx_spac_dept(dept) or is_admin_spac_dept(dept, name)):
+        if not name or not is_eligible_spac_classification(dept, name):
             continue
         dept_matched_raw += 1
 
-        raw_list_dd = str(info.get("LIST_DD") or q_info.get("listing_date") or "").strip()
+        raw_list_dd = str(info.get("LIST_DD") or q_info.get("listing_date") or prev_r.get("listing_date") or "").strip()
         dt_list = parse_date_yyyymmdd(raw_list_dd)
         listing_date = dt_list.strftime("%Y-%m-%d") if dt_list else raw_list_dd
 
@@ -680,9 +711,9 @@ def get_krx_spac_market_data(
         spacs.append({
             "code": code,
             "name": name,
-            "market": q_info.get("market") or "KOSDAQ",
+            "market": q_info.get("market") or info.get("MKT_NM") or prev_r.get("market") or "KOSDAQ",
             "listing_date": listing_date,
-            "krx_dept": dept,
+            "krx_dept": dept or str(prev_r.get("krx_dept") or "SPAC(소속부없음)"),
             "krx_listed_shares": krx_listed_shares if krx_listed_shares > 0 else None,
             "krx_par_value": krx_par_value if krx_par_value > 0 else None,
         })
@@ -1192,7 +1223,7 @@ def cross_verify_spac_inputs(
     if ipo_amount is not None and ipo_amount < 100_000_000:
         ipo_amount = None
     if ipo_amount is not None and expected_amount and (
-        ipo_amount < expected_amount * 0.2 or ipo_amount > expected_amount * 5.0
+        abs(ipo_amount - expected_amount) > max(1, int(expected_amount * 0.05))
     ):
         ipo_amount = expected_amount
     if ipo_amount is None and expected_amount:
@@ -1301,7 +1332,6 @@ def _format_ymd(y: str, m: str, d: str) -> str | None:
 
 
 def _extract_single_date(snippet: str, min_valid_date: str | None = None) -> str | None:
-    """주주총회예정일자 등 단일 일자 전용 추출기 (기재정정 변경전/변경후 및 공백/구분자 표기 지원)."""
     if not snippet:
         return None
     cut = re.split(
@@ -1350,7 +1380,6 @@ def _extract_single_date(snippet: str, min_valid_date: str | None = None) -> str
 
 
 def _extract_start_end_or_range(snippet: str) -> str | None:
-    """'10. 합병일정'의 시작일/종료일 분리 셀(|) 및 범위(~) 표기를 'YYYY-MM-DD ~ YYYY-MM-DD'로 변환."""
     if not snippet:
         return None
     bounded = re.split(
@@ -1519,7 +1548,6 @@ def _is_valid_target_corp_name(cand: str, spac_name: str = "") -> bool:
 
 
 def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
-    """주요사항보고서(회사합병결정)의 '합병상대회사'에서 합병 대상 회사명 추출."""
     if not text:
         return None
     norm = re.sub(r"\s*\|\s*", " | ", text)
@@ -1567,7 +1595,6 @@ def _extract_counterparty_name(text: str, spac_name: str = "") -> str | None:
 
 
 def _strip_correction_before_blocks(norm_text: str) -> str:
-    """기재정정 보고서 상단의 '정정전/변경전' 요약표를 제거하여 최신(정정후) 본문만 남김."""
     if not norm_text:
         return norm_text
     m_main_body = list(re.finditer(r"(?:회\s*사\s*합\s*병\s*결\s*정|1\.\s*합병\s*방법)", norm_text))
@@ -1692,17 +1719,15 @@ def parse_merger_decision_details(
 
 
 def _is_valid_spac_appraisal_price(val: Any) -> bool:
-    """스팩(액면가/공모가 2,000원대) 주식매수청구 예정가격 유효 범위(1,000원 ~ 5,000원) 검증."""
     if val is None or isinstance(val, bool) or isinstance(val, str):
         return False
     if not isinstance(val, (int, float)) or not math.isfinite(float(val)):
         return False
     iv = int(round(float(val)))
-    return 1000 <= iv <= 5000
+    return 1800 <= iv <= 2800
 
 
 def _extract_price_from_clause(clause: str) -> int | None:
-    """문장/셀 조각에서 스팩 주식매수 예정가격(원 단위) 추출."""
     if not clause:
         return None
     for pat in (
@@ -1737,7 +1762,6 @@ def _extract_prices_from_spac_table_row(
     sec_text: str,
     spac_name: str = "",
 ) -> tuple[int | None, int | None]:
-    """증권신고서(합병) 표(| 구분)에서 스팩 행(또는 열)에 기재된 1차/2차 매수청구가 추출."""
     if not sec_text or "|" not in sec_text:
         return None, None
     cells = [c.strip() for c in sec_text.split("|")]
@@ -1764,7 +1788,6 @@ def _extract_spac_specific_appraisal_prices(
     sec_text: str,
     spac_name: str = "",
 ) -> tuple[int | None, int | None]:
-    """'주식매수청구권에 관한 사항'에서 스팩(합병법인/기업인수목적㈜)의 1차/2차 매수청구가 추출."""
     first_price: int | None = None
     second_price: int | None = None
     if not sec_text:
@@ -1901,7 +1924,6 @@ def _extract_spac_specific_appraisal_prices(
 
 
 def _has_appraisal_right_section(text: str) -> bool:
-    """실제 주식매수청구권 또는 매수청구 예정가격 관련 명시적 기재가 있는지 검증."""
     if not text:
         return False
     norm = re.sub(r"\s+", " ", text)
@@ -1917,7 +1939,6 @@ def parse_merger_registration_appraisal_rights(
     text: str,
     spac_name: str = "",
 ) -> dict[str, Any]:
-    """'증권신고서(합병)' 공시 내 '제1부 합병의 개요' 중 '주식매수청구권에 관한 사항' 파싱."""
     result: dict[str, Any] = {
         "first_offer_price": None,
         "second_appraisal_price": None,
@@ -2010,7 +2031,6 @@ def parse_merger_registration_appraisal_rights(
 
 
 def _find_target_corp_codes(target_name: str, corp_codes: dict[str, str] | None = None) -> list[str]:
-    """합병상대회사명으로 DART 고유번호(corp_code) 후보 목록 탐색."""
     target_norm = _normalize_corp_lookup_name(target_name)
     if not target_norm:
         return []
@@ -2032,7 +2052,6 @@ def _find_target_corp_codes(target_name: str, corp_codes: dict[str, str] | None 
 
 
 def _search_dart_disclosures_by_corp_name(corp_name: str, days: int = 1460) -> list[dict[str, Any]]:
-    """DART 공시검색 API(list.json)에서 corp_name 파라미터로 증권신고서(합병) 등 공시 직접 검색."""
     if not DART_API_KEY or not corp_name:
         return []
     clean_name = re.sub(r"\(주\)|주식회사|㈜", "", str(corp_name)).strip()
@@ -2081,7 +2100,6 @@ def _search_dart_disclosures_by_corp_name(corp_name: str, days: int = 1460) -> l
 
 
 def _is_active_merger_decision(disclosures: list[dict[str, Any]]) -> bool:
-    """최신 합병 관련 공시가 철회/취소/해지/부결 상태가 아닌 진행 중 합병인지 확인."""
     sorted_d = sorted(
         disclosures,
         key=lambda x: (str(x.get("rcept_dt") or ""), str(x.get("rcept_no") or "")),
@@ -2205,10 +2223,7 @@ def extract_merger_appraisal_info(
         if rno in added_rnos:
             continue
         added_rnos.add(rno)
-        r_text = fetch_document_text(
-            rno,
-            max_files=500,
-        )
+        r_text = fetch_document_text(rno, max_files=500)
         if not r_text:
             continue
         has_verified_merger_reg_doc = True
@@ -2308,6 +2323,14 @@ def extract_merger_appraisal_info(
     elif info.get("general_meeting_date"):
         gm_single = _extract_single_date(str(info["general_meeting_date"]))
         info["general_meeting_date"] = gm_single
+
+    if (
+        has_verified_merger_reg_doc
+        and _is_valid_spac_appraisal_price(found_first)
+        and _is_valid_spac_appraisal_price(found_second)
+        and abs(int(round(float(found_first))) - int(round(float(found_second)))) > 500
+    ):
+        found_first = None
 
     if has_verified_merger_reg_doc and _is_valid_spac_appraisal_price(found_first):
         info["first_offer_price"] = int(round(float(found_first)))
@@ -2662,9 +2685,9 @@ def evaluate_spac_eligibility(record: dict[str, Any]) -> tuple[bool, list[str]]:
 
     if not code or code in EXCLUDED_SPAC_CODES:
         reasons.append("excluded_code")
-    if not name:
-        reasons.append("missing_name")
-    if not (is_krx_spac_dept(dept) or is_admin_spac_dept(dept, name)):
+    if not name or is_excluded_spac_name(name):
+        reasons.append("missing_or_excluded_name")
+    if not is_eligible_spac_classification(dept, name):
         reasons.append("not_krx_spac_dept")
 
     delisting_date = str(record.get("delisting_date") or "").strip()
@@ -2964,10 +2987,17 @@ def main() -> None:
         spac_results = deduplicate_spacs(spac_results)
 
         eligible_items: list[dict] = []
+        dropped_count = 0
         for rec in spac_results:
-            is_ok, _ = evaluate_spac_eligibility(rec)
+            is_ok, drop_reasons = evaluate_spac_eligibility(rec)
             if is_ok:
                 eligible_items.append(rec)
+            else:
+                dropped_count += 1
+                print(
+                    f"[FILTER-DROP] {rec.get('name')}({rec.get('code')}) "
+                    f"dept={rec.get('krx_dept')} -> {', '.join(drop_reasons)}"
+                )
 
         liquidation_type_items = [
             rec for rec in eligible_items if is_liquidation_type_fit(rec, deposit_rate_after_tax)
@@ -2993,6 +3023,7 @@ def main() -> None:
                 "total_spac_count": total_spac_cnt,
                 "total_candidates": len(spac_results),
                 "eligible_count": len(eligible_items),
+                "dropped_count": dropped_count,
                 "liquidation_type_count": len(liquidation_type_items),
                 "merger_type_count": len(merger_type_items),
                 "valid_prices": valid_prices,
@@ -3004,7 +3035,7 @@ def main() -> None:
         save_json(liq_results, LIQUIDATIONS_PATH, updated_at)
 
         print(
-            f"[DONE] 전체스팩={total_spac_cnt}개 (소속부매칭={dept_matched_raw}개, 적격={len(eligible_items)}개) | "
+            f"[DONE] 전체스팩={total_spac_cnt}개 (소속부매칭={dept_matched_raw}개, 적격={len(eligible_items)}개, 제외={dropped_count}개) | "
             f"청산형(잔존365일이내+매수적정+예금이상)={len(liquidation_type_items)}개 | "
             f"합병형(잔존365일초과+매수적정+0%이상)={len(merger_type_items)}개 | "
             f"매수적정O={fair_o_cnt}개"
